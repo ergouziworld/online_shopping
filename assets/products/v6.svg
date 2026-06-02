@@ -1,0 +1,41 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="outer" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#C8E6C9"/>
+      <stop offset="100%" stop-color="#66BB6A"/>
+    </linearGradient>
+    <linearGradient id="mid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#DCEDC8"/>
+      <stop offset="100%" stop-color="#8BC34A"/>
+    </linearGradient>
+    <linearGradient id="inner" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F1F8E9"/>
+      <stop offset="100%" stop-color="#CDDC39"/>
+    </linearGradient>
+  </defs>
+  <rect width="200" height="200" rx="24" fill="#F1F8E9"/>
+
+  <!-- Outermost leaves -->
+  <path d="M100 176 Q58 158 44 116 Q34 78 58 62 Q76 50 92 66 L100 80" fill="url(#outer)"/>
+  <path d="M100 176 Q142 158 156 116 Q166 78 142 62 Q124 50 108 66 L100 80" fill="url(#outer)"/>
+  <!-- vein on outer leaf left -->
+  <path d="M50 106 Q72 84 92 78" fill="none" stroke="#33691E" stroke-width="1.5" opacity="0.5"/>
+  <path d="M50 106 Q60 90 70 100" fill="none" stroke="#33691E" stroke-width="1" opacity="0.4"/>
+  <path d="M150 106 Q128 84 108 78" fill="none" stroke="#33691E" stroke-width="1.5" opacity="0.5"/>
+
+  <!-- Mid leaves -->
+  <path d="M100 172 Q68 154 62 118 Q58 88 76 74 Q90 64 100 78" fill="url(#mid)"/>
+  <path d="M100 172 Q132 154 138 118 Q142 88 124 74 Q110 64 100 78" fill="url(#mid)"/>
+
+  <!-- Inner leaves (lighter/yellower) -->
+  <path d="M100 166 Q78 150 76 122 Q74 100 88 90 Q98 84 100 96" fill="url(#inner)"/>
+  <path d="M100 166 Q122 150 124 122 Q126 100 112 90 Q102 84 100 96" fill="url(#inner)"/>
+
+  <!-- Heart (pale yellow) -->
+  <ellipse cx="100" cy="128" rx="20" ry="30" fill="#FFFDE7"/>
+  <ellipse cx="100" cy="112" rx="16" ry="22" fill="#FFF9C4" opacity="0.8"/>
+  <ellipse cx="100" cy="102" rx="12" ry="14" fill="#FFFD" opacity="0.7"/>
+
+  <!-- Base -->
+  <ellipse cx="100" cy="174" rx="24" ry="8" fill="#A5D6A7" opacity="0.4"/>
+</svg>

@@ -1,0 +1,41 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F8F8F8"/>
+      <stop offset="100%" stop-color="#E0E0E0"/>
+    </linearGradient>
+  </defs>
+  <rect width="200" height="200" rx="24" fill="#F3E5F5"/>
+  <!-- Plate -->
+  <ellipse cx="100" cy="150" rx="78" ry="24" fill="url(#plate)" stroke="#BDBDBD" stroke-width="1.5"/>
+  <ellipse cx="100" cy="144" rx="68" ry="18" fill="#FAFAFA"/>
+
+  <!-- Lamb roll slices stacked -->
+  <!-- Back slices -->
+  <ellipse cx="76" cy="138" rx="26" ry="14" fill="#F48FB1" opacity="0.8"/>
+  <path d="M58 138 Q76 124 94 138 Q76 148 58 138Z" fill="#EF9A9A" opacity="0.7"/>
+
+  <ellipse cx="124" cy="134" rx="26" ry="14" fill="#F06292" opacity="0.8"/>
+  <path d="M106 134 Q124 120 142 134 Q124 144 106 134Z" fill="#F48FB1" opacity="0.7"/>
+
+  <!-- Middle slices -->
+  <ellipse cx="88" cy="128" rx="28" ry="14" fill="#E91E63"/>
+  <path d="M68 128 Q88 112 108 128 Q88 140 68 128Z" fill="#F06292" opacity="0.65"/>
+  <!-- fat marbling visible on slice -->
+  <path d="M72 124 Q88 118 104 124" fill="none" stroke="#FFCDD2" stroke-width="3" opacity="0.6"/>
+
+  <ellipse cx="114" cy="124" rx="28" ry="14" fill="#AD1457"/>
+  <path d="M94 124 Q114 108 134 124 Q114 136 94 124Z" fill="#C2185B" opacity="0.65"/>
+  <path d="M98 120 Q114 114 130 120" fill="none" stroke="#FFCDD2" stroke-width="3" opacity="0.6"/>
+
+  <!-- Front/main slices -->
+  <ellipse cx="100" cy="116" rx="30" ry="16" fill="#E53935"/>
+  <!-- spiral cut visible -->
+  <path d="M76 116 Q100 100 124 116 Q100 128 76 116Z" fill="#EF5350" opacity="0.7"/>
+  <path d="M82 114 Q100 106 118 114" fill="none" stroke="#FFCDD2" stroke-width="3.5" opacity="0.6"/>
+  <path d="M84 118 Q100 112 116 118" fill="none" stroke="#FFCDD2" stroke-width="2.5" opacity="0.5"/>
+  <!-- Fat ring on edge -->
+  <ellipse cx="100" cy="116" rx="30" ry="16" fill="none" stroke="#FFCDD2" stroke-width="5" opacity="0.5"/>
+  <!-- Highlight -->
+  <ellipse cx="88" cy="110" rx="10" ry="6" fill="#EF9A9A" opacity="0.5"/>
+</svg>

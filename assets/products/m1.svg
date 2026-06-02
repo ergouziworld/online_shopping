@@ -1,0 +1,32 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <rect width="200" height="200" rx="24" fill="#FFF0EE"/>
+  <!-- Pork belly - layered slices showing fat and meat -->
+  <!-- Shadow -->
+  <ellipse cx="100" cy="168" rx="70" ry="12" fill="#FFCDD2" opacity="0.4"/>
+
+  <!-- Slice 1 (back) -->
+  <path d="M40 80 Q60 70 140 72 Q162 76 162 92 Q162 108 140 114 Q60 118 40 108 Q36 96 40 80Z" fill="#C62828"/>
+  <path d="M40 80 Q60 70 140 72 Q162 76 162 88 Q140 82 60 80 Q42 80 40 80Z" fill="#FFCDD2" opacity="0.7"/>
+  <path d="M40 90 Q60 84 140 86 Q162 88 162 96 Q140 98 60 96 Q42 94 40 90Z" fill="#FFCDD2" opacity="0.5"/>
+
+  <!-- Slice 2 (middle) -->
+  <path d="M36 100 Q56 90 144 92 Q166 96 166 114 Q166 130 144 136 Q56 140 36 130 Q30 118 36 100Z" fill="#AD1457"/>
+  <!-- Fat layer on slice 2 -->
+  <path d="M36 100 Q56 90 144 92 Q166 96 166 106 Q144 102 56 100 Q38 100 36 100Z" fill="#FFE0E0" opacity="0.75"/>
+  <path d="M36 112 Q56 106 144 108 Q166 110 166 118 Q144 120 56 118 Q38 116 36 112Z" fill="#FFCDD2" opacity="0.55"/>
+
+  <!-- Slice 3 (front/main) -->
+  <path d="M32 126 Q52 114 148 116 Q170 120 170 142 Q170 160 148 166 Q52 170 32 162 Q26 148 32 126Z" fill="#C62828"/>
+  <!-- Fat layers (pork belly characteristic) -->
+  <!-- Top fat cap -->
+  <path d="M32 126 Q52 114 148 116 Q170 120 170 132 Q148 126 52 124 Q34 124 32 126Z" fill="#FFF3F3" opacity="0.85"/>
+  <!-- First red meat layer -->
+  <path d="M32 136 Q52 130 148 132 Q170 134 170 142 Q148 140 52 138 Q34 136 32 136Z" fill="#E53935" opacity="0.6"/>
+  <!-- Second fat layer -->
+  <path d="M32 144 Q52 140 148 142 Q170 144 170 150 Q148 152 52 150 Q34 148 32 144Z" fill="#FFCDD2" opacity="0.7"/>
+  <!-- Highlight on main piece -->
+  <ellipse cx="60" cy="140" rx="16" ry="12" fill="#EF9A9A" opacity="0.4"/>
+  <!-- Marbling veins -->
+  <path d="M52 138 Q80 132 120 138" fill="none" stroke="#FFCDD2" stroke-width="3" opacity="0.6"/>
+  <path d="M60 150 Q88 144 128 150" fill="none" stroke="#FFCDD2" stroke-width="2.5" opacity="0.5"/>
+</svg>

@@ -1,0 +1,48 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="cartonBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F0F8FF"/>
+    </linearGradient>
+    <linearGradient id="cartonSide" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#DAEEFF"/>
+      <stop offset="100%" stop-color="#B0D4F0"/>
+    </linearGradient>
+  </defs>
+  <rect width="200" height="200" rx="24" fill="#E3F2FD"/>
+  <!-- Shadow -->
+  <ellipse cx="106" cy="172" rx="56" ry="10" fill="#90CAF9" opacity="0.4"/>
+
+  <!-- Milk carton (main) -->
+  <!-- Left side face -->
+  <path d="M58 64 L58 162 L80 168 L80 72Z" fill="url(#cartonSide)"/>
+  <!-- Front face -->
+  <rect x="80" y="72" width="66" height="96" rx="0" fill="url(#cartonBody)" stroke="#BBDEFB" stroke-width="1"/>
+  <!-- Top gable -->
+  <path d="M80 72 L113 52 L146 72Z" fill="#E3F2FD"/>
+  <path d="M58 64 L80 72 L113 52Z" fill="#BBDEFB"/>
+  <!-- Gable fold line -->
+  <path d="M80 72 L113 52 L146 72" fill="none" stroke="#90CAF9" stroke-width="1.5"/>
+
+  <!-- Red/blue brand stripe -->
+  <rect x="80" y="82" width="66" height="18" fill="#1565C0"/>
+  <path d="M58 74 L80 82 L80 100 L58 90Z" fill="#0D47A1"/>
+
+  <!-- Yili brand text area (white) -->
+  <rect x="80" y="100" width="66" height="34" fill="white"/>
+  <rect x="80" y="134" width="66" height="18" fill="#E3F2FD"/>
+  <!-- Brand mark hint -->
+  <circle cx="100" cy="114" r="10" fill="#1565C0" opacity="0.15"/>
+  <text x="113" y="112" text-anchor="middle" font-size="9" fill="#1565C0" font-family="Arial" font-weight="bold">伊利</text>
+  <text x="113" y="124" text-anchor="middle" font-size="7" fill="#1976D2" font-family="Arial">纯牛奶</text>
+  <text x="113" y="140" text-anchor="middle" font-size="6" fill="#64B5F6" font-family="Arial">250ml×12</text>
+
+  <!-- Red top seal line -->
+  <path d="M80 72 L146 72" stroke="#EF5350" stroke-width="2.5"/>
+
+  <!-- Milk splash (right side) -->
+  <path d="M148 96 Q158 80 164 90 Q168 104 158 108 Q152 110 148 96Z" fill="white" opacity="0.85"/>
+  <circle cx="162" cy="78" r="7" fill="white" opacity="0.8"/>
+  <circle cx="168" cy="68" r="5" fill="white" opacity="0.7"/>
+  <circle cx="156" cy="66" r="4" fill="white" opacity="0.65"/>
+</svg>

@@ -1,0 +1,36 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="mango" cx="38%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FFEE58"/>
+      <stop offset="100%" stop-color="#F57F17"/>
+    </radialGradient>
+    <radialGradient id="mango2" cx="38%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FFD740"/>
+      <stop offset="100%" stop-color="#E65100"/>
+    </radialGradient>
+  </defs>
+  <rect width="200" height="200" rx="24" fill="#FFF8E1"/>
+  <!-- Back mango -->
+  <path d="M138 68 Q162 72 168 104 Q172 136 148 158 Q132 170 122 154 Q108 134 116 104 Q122 74 138 68Z" fill="url(#mango2)"/>
+  <ellipse cx="132" cy="96" rx="10" ry="16" fill="#FFE082" opacity="0.55"/>
+  <!-- stem -->
+  <path d="M138 68 Q140 54 148 48" fill="none" stroke="#5D3A1A" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M141 54 Q154 44 158 56 Q148 60 141 54Z" fill="#43A047"/>
+
+  <!-- Main mango (cut half showing flesh) -->
+  <path d="M56 60 Q32 70 30 104 Q28 138 56 162 Q80 180 100 162 Q124 144 120 104 Q116 66 94 58 Q76 52 56 60Z" fill="url(#mango)"/>
+  <!-- Mango flesh cross-hatch cut -->
+  <path d="M48 90 Q72 86 96 92" fill="none" stroke="#F9A825" stroke-width="2.5" opacity="0.5"/>
+  <path d="M44 106 Q68 102 96 108" fill="none" stroke="#F9A825" stroke-width="2.5" opacity="0.5"/>
+  <path d="M44 122 Q68 118 96 124" fill="none" stroke="#F9A825" stroke-width="2.5" opacity="0.5"/>
+  <path d="M50 138 Q72 134 96 140" fill="none" stroke="#F9A825" stroke-width="2" opacity="0.4"/>
+  <!-- Vertical cuts -->
+  <path d="M60 82 Q58 118 62 152" fill="none" stroke="#F9A825" stroke-width="2.5" opacity="0.5"/>
+  <path d="M76 78 Q74 116 76 152" fill="none" stroke="#F9A825" stroke-width="2.5" opacity="0.5"/>
+  <path d="M90 76 Q88 114 88 150" fill="none" stroke="#F9A825" stroke-width="2" opacity="0.4"/>
+  <!-- highlight -->
+  <ellipse cx="56" cy="88" rx="12" ry="18" fill="#FFF9C4" opacity="0.55"/>
+  <!-- Stem -->
+  <path d="M74 60 Q76 44 84 36" fill="none" stroke="#5D3A1A" stroke-width="4" stroke-linecap="round"/>
+  <path d="M78 46 Q92 34 98 48 Q88 54 78 46Z" fill="#43A047"/>
+</svg>

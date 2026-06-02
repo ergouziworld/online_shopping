@@ -1,0 +1,50 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="berry" cx="38%" cy="32%" r="65%">
+      <stop offset="0%" stop-color="#FF5252"/>
+      <stop offset="100%" stop-color="#B71C1C"/>
+    </radialGradient>
+    <radialGradient id="berry2" cx="38%" cy="32%" r="65%">
+      <stop offset="0%" stop-color="#EF5350"/>
+      <stop offset="100%" stop-color="#8D1010"/>
+    </radialGradient>
+  </defs>
+  <rect width="200" height="200" rx="24" fill="#FCE4EC"/>
+  <!-- Back strawberry -->
+  <path d="M140 72 Q158 72 166 92 Q170 116 158 138 Q146 156 136 152 Q126 148 122 130 Q116 106 126 82 Q132 70 140 72Z" fill="url(#berry2)"/>
+  <ellipse cx="132" cy="96" rx="8" ry="14" fill="#EF9A9A" opacity="0.5"/>
+  <!-- seeds -->
+  <ellipse cx="130" cy="104" rx="2" ry="1.5" fill="#FCE4EC" opacity="0.7"/>
+  <ellipse cx="142" cy="112" rx="2" ry="1.5" fill="#FCE4EC" opacity="0.7"/>
+  <ellipse cx="136" cy="124" rx="2" ry="1.5" fill="#FCE4EC" opacity="0.7"/>
+  <ellipse cx="148" cy="104" rx="2" ry="1.5" fill="#FCE4EC" opacity="0.7"/>
+  <!-- leaves -->
+  <path d="M130 72 Q140 58 150 66 Q144 74 130 72Z" fill="#43A047"/>
+  <path d="M140 68 Q142 52 152 56 Q148 66 140 68Z" fill="#388E3C"/>
+  <path d="M148 70 Q158 56 164 66 Q156 72 148 70Z" fill="#43A047"/>
+
+  <!-- Main strawberry -->
+  <path d="M66 58 Q90 52 112 64 Q132 82 132 112 Q132 144 108 166 Q90 178 72 166 Q50 150 44 118 Q38 84 54 66 Q60 58 66 58Z" fill="url(#berry)"/>
+  <!-- shine -->
+  <ellipse cx="72" cy="88" rx="14" ry="20" fill="#FF8A80" opacity="0.55"/>
+  <!-- Seeds (characteristic of strawberry) -->
+  <ellipse cx="72" cy="100" rx="2.5" ry="2" fill="#FCE4EC" opacity="0.75"/>
+  <ellipse cx="88" cy="90" rx="2.5" ry="2" fill="#FCE4EC" opacity="0.75"/>
+  <ellipse cx="102" cy="100" rx="2.5" ry="2" fill="#FCE4EC" opacity="0.75"/>
+  <ellipse cx="78" cy="116" rx="2.5" ry="2" fill="#FCE4EC" opacity="0.75"/>
+  <ellipse cx="96" cy="118" rx="2.5" ry="2" fill="#FCE4EC" opacity="0.75"/>
+  <ellipse cx="110" cy="112" rx="2.5" ry="2" fill="#FCE4EC" opacity="0.75"/>
+  <ellipse cx="68" cy="130" rx="2.5" ry="2" fill="#FCE4EC" opacity="0.75"/>
+  <ellipse cx="86" cy="138" rx="2.5" ry="2" fill="#FCE4EC" opacity="0.75"/>
+  <ellipse cx="104" cy="132" rx="2.5" ry="2" fill="#FCE4EC" opacity="0.75"/>
+  <ellipse cx="76" cy="150" rx="2.5" ry="2" fill="#FCE4EC" opacity="0.65"/>
+  <ellipse cx="94" cy="156" rx="2.5" ry="2" fill="#FCE4EC" opacity="0.65"/>
+  <!-- Leaves/calyx -->
+  <path d="M54 66 Q66 48 80 56 Q72 66 54 66Z" fill="#4CAF50"/>
+  <path d="M68 56 Q80 40 94 52 Q84 62 68 56Z" fill="#43A047"/>
+  <path d="M84 52 Q96 38 108 50 Q98 60 84 52Z" fill="#4CAF50"/>
+  <path d="M100 56 Q112 44 120 56 Q112 64 100 56Z" fill="#388E3C"/>
+  <!-- Short stems of calyx -->
+  <path d="M62 60 Q60 46 58 40" fill="none" stroke="#2E7D32" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+  <path d="M76 50 Q76 36 78 30" fill="none" stroke="#2E7D32" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+</svg>

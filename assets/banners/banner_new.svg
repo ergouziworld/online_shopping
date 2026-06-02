@@ -1,0 +1,47 @@
+<svg viewBox="0 0 720 240" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#00695C"/>
+      <stop offset="60%" stop-color="#00897B"/>
+      <stop offset="100%" stop-color="#26A69A"/>
+    </linearGradient>
+    <radialGradient id="freshGlow" cx="70%" cy="40%" r="50%">
+      <stop offset="0%" stop-color="#E0F2F1" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#E0F2F1" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="720" height="240" rx="20" fill="url(#bg)"/>
+  <rect width="720" height="240" rx="20" fill="url(#freshGlow)"/>
+
+  <!-- Leaf decorations -->
+  <path d="M620 20 Q660 10 670 40 Q645 48 620 20Z" fill="#A5D6A7" opacity="0.5"/>
+  <path d="M660 30 Q695 18 700 48 Q678 54 660 30Z" fill="#80CBC4" opacity="0.4"/>
+  <path d="M640 180 Q680 190 674 220 Q652 214 640 180Z" fill="#A5D6A7" opacity="0.4"/>
+
+  <!-- "新品上市" tag -->
+  <rect x="30" y="28" width="66" height="30" rx="8" fill="#FF5722"/>
+  <text x="63" y="49" text-anchor="middle" font-size="14" fill="white" font-weight="bold" font-family="Microsoft YaHei,Arial">新品</text>
+  <rect x="30" y="62" width="66" height="30" rx="8" fill="#FF7043"/>
+  <text x="63" y="83" text-anchor="middle" font-size="14" fill="white" font-weight="bold" font-family="Microsoft YaHei,Arial">上市</text>
+
+  <!-- Main headline -->
+  <text x="112" y="74" font-size="40" fill="white" font-weight="900" font-family="Microsoft YaHei,Arial">今日鲜到</text>
+  <text x="112" y="112" font-size="18" fill="#B2DFDB" font-family="Microsoft YaHei,Arial">新鲜食材 · 当日直达</text>
+
+  <!-- Badge: 当日采摘 -->
+  <rect x="112" y="126" width="100" height="26" rx="13" fill="#FF7043" opacity="0.9"/>
+  <text x="162" y="144" text-anchor="middle" font-size="13" fill="white" font-family="Microsoft YaHei,Arial" font-weight="bold">当日采摘</text>
+
+  <rect x="220" y="126" width="100" height="26" rx="13" fill="#26A69A" opacity="0.9"/>
+  <text x="270" y="144" text-anchor="middle" font-size="13" fill="white" font-family="Microsoft YaHei,Arial" font-weight="bold">产地直发</text>
+
+  <!-- Bottom price hint -->
+  <text x="112" y="186" font-size="16" fill="#E0F2F1" font-family="Microsoft YaHei,Arial">精品蓝莓 首发价</text>
+  <text x="112" y="214" font-size="32" fill="#FFCC02" font-weight="900" font-family="Arial">¥39.9</text>
+  <text x="174" y="210" font-size="16" fill="#80CBC4" font-family="Arial" text-decoration="line-through">¥59.9</text>
+
+  <!-- Product on right -->
+  <text x="530" y="130" text-anchor="middle" font-size="100">🫐</text>
+  <rect x="460" y="164" width="140" height="36" rx="18" fill="white" opacity="0.15"/>
+  <text x="530" y="187" text-anchor="middle" font-size="15" fill="white" font-family="Microsoft YaHei,Arial" font-weight="bold">查看更多新品 →</text>
+</svg>

@@ -1,0 +1,58 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="qegg" cx="35%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#FFFDE7"/>
+      <stop offset="100%" stop-color="#F5DEB3"/>
+    </radialGradient>
+  </defs>
+  <rect width="200" height="200" rx="24" fill="#FFF9E6"/>
+  <!-- Many small quail eggs with spots -->
+  <!-- Row 1 (back) -->
+  <ellipse cx="56" cy="112" rx="16" ry="20" fill="url(#qegg)"/>
+  <circle cx="52" cy="106" r="3.5" fill="#8D6E63" opacity="0.5"/>
+  <circle cx="60" cy="110" r="2.5" fill="#8D6E63" opacity="0.45"/>
+  <circle cx="54" cy="118" r="2" fill="#5D4037" opacity="0.4"/>
+
+  <ellipse cx="90" cy="104" rx="16" ry="20" fill="url(#qegg)"/>
+  <circle cx="86" cy="98" r="3.5" fill="#8D6E63" opacity="0.5"/>
+  <circle cx="94" cy="102" r="2.5" fill="#5D4037" opacity="0.45"/>
+  <circle cx="88" cy="112" r="2" fill="#8D6E63" opacity="0.4"/>
+
+  <ellipse cx="124" cy="108" rx="16" ry="20" fill="url(#qegg)"/>
+  <circle cx="120" cy="102" r="3.5" fill="#5D4037" opacity="0.5"/>
+  <circle cx="128" cy="106" r="2.5" fill="#8D6E63" opacity="0.45"/>
+  <circle cx="122" cy="116" r="2" fill="#5D4037" opacity="0.4"/>
+
+  <ellipse cx="158" cy="112" rx="15" ry="19" fill="url(#qegg)"/>
+  <circle cx="154" cy="106" r="3" fill="#8D6E63" opacity="0.45"/>
+  <circle cx="162" cy="110" r="2.5" fill="#5D4037" opacity="0.4"/>
+
+  <!-- Row 2 (middle) -->
+  <ellipse cx="70" cy="136" rx="17" ry="21" fill="url(#qegg)"/>
+  <circle cx="66" cy="128" r="4" fill="#5D4037" opacity="0.5"/>
+  <circle cx="74" cy="134" r="3" fill="#8D6E63" opacity="0.45"/>
+  <circle cx="68" cy="144" r="2.5" fill="#5D4037" opacity="0.4"/>
+  <circle cx="76" cy="142" r="2" fill="#8D6E63" opacity="0.4"/>
+  <!-- Highlight -->
+  <ellipse cx="63" cy="126" rx="5" ry="7" fill="white" opacity="0.5"/>
+
+  <ellipse cx="108" cy="132" rx="18" ry="22" fill="url(#qegg)"/>
+  <circle cx="103" cy="122" r="4" fill="#5D4037" opacity="0.5"/>
+  <circle cx="112" cy="128" r="3" fill="#8D6E63" opacity="0.45"/>
+  <circle cx="106" cy="140" r="2.5" fill="#5D4037" opacity="0.4"/>
+  <circle cx="116" cy="138" r="2" fill="#8D6E63" opacity="0.4"/>
+  <ellipse cx="101" cy="120" rx="5" ry="7" fill="white" opacity="0.5"/>
+
+  <ellipse cx="144" cy="136" rx="17" ry="21" fill="url(#qegg)"/>
+  <circle cx="140" cy="128" r="4" fill="#8D6E63" opacity="0.5"/>
+  <circle cx="148" cy="134" r="3" fill="#5D4037" opacity="0.45"/>
+  <circle cx="142" cy="144" r="2.5" fill="#8D6E63" opacity="0.4"/>
+  <ellipse cx="138" cy="126" rx="5" ry="7" fill="white" opacity="0.5"/>
+
+  <!-- Front egg -->
+  <ellipse cx="100" cy="160" rx="16" ry="20" fill="url(#qegg)"/>
+  <circle cx="95" cy="152" r="3.5" fill="#5D4037" opacity="0.5"/>
+  <circle cx="104" cy="158" r="2.5" fill="#8D6E63" opacity="0.45"/>
+  <circle cx="97" cy="166" r="2" fill="#5D4037" opacity="0.4"/>
+  <ellipse cx="93" cy="150" rx="4" ry="6" fill="white" opacity="0.5"/>
+</svg>

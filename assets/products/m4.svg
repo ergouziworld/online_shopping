@@ -1,0 +1,39 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="meat" cx="35%" cy="30%" r="68%">
+      <stop offset="0%" stop-color="#C62828"/>
+      <stop offset="100%" stop-color="#7B1111"/>
+    </radialGradient>
+  </defs>
+  <rect width="200" height="200" rx="24" fill="#FFF0EE"/>
+  <!-- Shadow -->
+  <ellipse cx="100" cy="172" rx="72" ry="12" fill="#FFCDD2" opacity="0.4"/>
+
+  <!-- Back rib bone -->
+  <path d="M48 80 Q56 62 68 68 Q64 90 68 120 Q60 128 52 120 Q44 100 48 80Z" fill="#C8A074"/>
+  <ellipse cx="58" cy="68" r="10" fill="#D4B08C"/>
+  <ellipse cx="59" cy="120" r="8" fill="#D4B08C"/>
+
+  <path d="M72 76 Q80 56 92 62 Q88 84 92 116 Q84 126 76 116 Q66 96 72 76Z" fill="#C8A074"/>
+  <ellipse cx="82" cy="62" r="10" fill="#D4B08C"/>
+  <ellipse cx="83" cy="116" r="8" fill="#D4B08C"/>
+
+  <path d="M108 76 Q116 56 128 62 Q124 84 128 116 Q120 126 112 116 Q102 96 108 76Z" fill="#C8A074"/>
+  <ellipse cx="118" cy="62" r="10" fill="#D4B08C"/>
+  <ellipse cx="119" cy="116" r="8" fill="#D4B08C"/>
+
+  <path d="M132 80 Q140 62 152 68 Q148 90 152 120 Q144 128 136 120 Q128 100 132 80Z" fill="#C8A074"/>
+  <ellipse cx="142" cy="68" r="10" fill="#D4B08C"/>
+  <ellipse cx="143" cy="120" r="8" fill="#D4B08C"/>
+
+  <!-- Main meat connecting ribs -->
+  <path d="M44 84 Q60 72 140 72 Q160 78 162 100 Q162 132 140 144 Q60 148 44 136 Q36 116 44 84Z" fill="url(#meat)"/>
+  <!-- Fat/connective tissue between ribs -->
+  <path d="M68 80 Q68 100 68 128" fill="none" stroke="#FFCDD2" stroke-width="8" opacity="0.5"/>
+  <path d="M92 78 Q92 100 92 128" fill="none" stroke="#FFCDD2" stroke-width="8" opacity="0.5"/>
+  <path d="M116 78 Q116 100 116 128" fill="none" stroke="#FFCDD2" stroke-width="8" opacity="0.5"/>
+  <path d="M140 80 Q140 100 140 128" fill="none" stroke="#FFCDD2" stroke-width="8" opacity="0.5"/>
+  <!-- Highlight on meat -->
+  <ellipse cx="62" cy="104" rx="12" ry="16" fill="#EF5350" opacity="0.35"/>
+  <ellipse cx="90" cy="96" rx="10" ry="14" fill="#EF5350" opacity="0.3"/>
+</svg>

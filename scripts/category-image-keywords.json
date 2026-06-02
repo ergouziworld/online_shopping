@@ -1,0 +1,7 @@
+[
+  { "id": "cat_fruit",     "name": "水果鲜花",   "query": "assorted fresh fruits colorful" },
+  { "id": "cat_vegetable", "name": "蔬菜豆制品", "query": "assorted fresh vegetables green" },
+  { "id": "cat_meat",      "name": "肉禽蛋品",   "query": "fresh meat cuts raw beef pork" },
+  { "id": "cat_egg",       "name": "蛋品",       "query": "fresh eggs brown white farm" },
+  { "id": "cat_dairy",     "name": "乳品烘焙",   "query": "dairy milk yogurt products" }
+]

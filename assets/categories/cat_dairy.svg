@@ -1,0 +1,50 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#E3F2FD"/>
+      <stop offset="100%" stop-color="#BBDEFB"/>
+    </linearGradient>
+    <linearGradient id="carton" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F8FBFF"/>
+      <stop offset="100%" stop-color="#E8F4FF"/>
+    </linearGradient>
+    <linearGradient id="cartonSide" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D6EAFF"/>
+      <stop offset="100%" stop-color="#AACCE8"/>
+    </linearGradient>
+  </defs>
+  <rect width="200" height="200" rx="44" fill="url(#bg)"/>
+
+  <!-- Yogurt cup (back-left) -->
+  <path d="M42 102 Q38 138 44 154 L72 154 Q78 138 74 102Z" fill="#F3E5F5"/>
+  <rect x="42" y="94" width="32" height="12" rx="4" fill="#CE93D8"/>
+  <!-- yogurt label -->
+  <rect x="45" y="112" width="26" height="18" rx="3" fill="#E1BEE7"/>
+  <text x="58" y="124" text-anchor="middle" font-size="7" fill="#6A1B9A" font-family="Arial" font-weight="bold">酸奶</text>
+
+  <!-- Milk carton (main, center-right) -->
+  <!-- Shadow -->
+  <ellipse cx="120" cy="168" rx="38" ry="10" fill="#90CAF9" opacity="0.4"/>
+  <!-- Carton body -->
+  <rect x="84" y="108" width="72" height="60" rx="6" fill="url(#carton)"/>
+  <!-- Left side -->
+  <path d="M84 108 L74 116 L74 168 L84 168Z" fill="url(#cartonSide)"/>
+  <!-- Top gable -->
+  <path d="M84 108 L120 88 L156 108Z" fill="#E3F2FD"/>
+  <path d="M84 108 L74 116 L110 96Z" fill="#BBDEFB"/>
+  <!-- Blue stripe -->
+  <rect x="84" y="120" width="72" height="16" fill="#1565C0" rx="0"/>
+  <rect x="74" y="120" width="10" height="16" fill="#0D47A1"/>
+  <!-- White label area -->
+  <rect x="84" y="140" width="72" height="26" rx="0" fill="white"/>
+  <text x="120" y="150" text-anchor="middle" font-size="8" fill="#1565C0" font-family="Arial" font-weight="bold">MILK</text>
+  <text x="120" y="161" text-anchor="middle" font-size="7" fill="#1976D2" font-family="Arial">纯牛奶</text>
+  <!-- Blue cow logo hint -->
+  <circle cx="156" cy="148" r="0" fill="none"/>
+
+  <!-- Splash/drops of milk -->
+  <ellipse cx="164" cy="120" rx="7" ry="10" fill="white" opacity="0.85"/>
+  <circle cx="172" cy="108" r="5" fill="white" opacity="0.75"/>
+  <circle cx="168" cy="98" r="3.5" fill="white" opacity="0.65"/>
+  <ellipse cx="158" cy="94" rx="4" ry="6" fill="white" opacity="0.6"/>
+</svg>

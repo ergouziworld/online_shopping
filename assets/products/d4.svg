@@ -1,0 +1,48 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="cupBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E8F4FF"/>
+    </linearGradient>
+    <radialGradient id="yogurt" cx="50%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#FAFAFA"/>
+      <stop offset="100%" stop-color="#F0F0F0"/>
+    </radialGradient>
+  </defs>
+  <rect width="200" height="200" rx="24" fill="#EFF8FF"/>
+  <!-- Cup shadow -->
+  <ellipse cx="100" cy="174" rx="52" ry="10" fill="#90CAF9" opacity="0.35"/>
+
+  <!-- Yogurt cup shape (slightly tapered) -->
+  <path d="M58 74 L48 166 L152 166 L142 74Z" fill="url(#cupBody)" stroke="#BBDEFB" stroke-width="1.5"/>
+
+  <!-- Brand color stripe at top -->
+  <path d="M58 74 L142 74 L140 88 L60 88Z" fill="#1565C0"/>
+
+  <!-- Label area (main) -->
+  <rect x="52" y="90" width="96" height="56" rx="0" fill="white"/>
+  <!-- Brand accent -->
+  <rect x="52" y="90" width="96" height="14" fill="#1976D2" opacity="0.15"/>
+  <text x="100" y="102" text-anchor="middle" font-size="9" fill="#0D47A1" font-family="Arial" font-weight="bold">安慕希</text>
+  <!-- "Greek" callout -->
+  <rect x="64" y="110" width="72" height="16" rx="8" fill="#1565C0"/>
+  <text x="100" y="122" text-anchor="middle" font-size="8" fill="white" font-family="Arial">希腊酸奶</text>
+  <text x="100" y="138" text-anchor="middle" font-size="7" fill="#1976D2" font-family="Arial">205g×10杯</text>
+
+  <!-- Bottom color band -->
+  <path d="M50 148 L52 166 L148 166 L150 148Z" fill="#E3F2FD"/>
+  <text x="100" y="160" text-anchor="middle" font-size="7" fill="#1565C0" font-family="Arial">0添加</text>
+
+  <!-- Foil lid -->
+  <ellipse cx="100" cy="74" rx="42" ry="10" fill="#BBDEFB"/>
+  <ellipse cx="86" cy="72" rx="14" ry="4" fill="#E3F2FD" opacity="0.7"/>
+  <!-- Pull tab -->
+  <path d="M130 66 Q140 62 144 68 L138 72 Q134 70 130 66Z" fill="#90CAF9"/>
+
+  <!-- Yogurt texture visible at top -->
+  <ellipse cx="100" cy="80" rx="36" ry="8" fill="url(#yogurt)" opacity="0.7"/>
+
+  <!-- "New" ribbon -->
+  <path d="M142 74 L168 74 L168 96 Z" fill="#FF5252"/>
+  <text x="156" y="83" text-anchor="middle" font-size="7" fill="white" transform="rotate(45 156 83)" font-family="Arial">新品</text>
+</svg>

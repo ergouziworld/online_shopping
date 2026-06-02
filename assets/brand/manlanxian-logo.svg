@@ -1,0 +1,19 @@
+<svg width="720" height="240" viewBox="0 0 720 240" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">满篮鲜 logo</title>
+  <desc id="desc">A fresh basket logo with leaf and produce shapes for the Manlanxian grocery platform.</desc>
+  <rect width="720" height="240" rx="42" fill="#F7FCFD"/>
+  <circle cx="118" cy="104" r="72" fill="#DDF7FF"/>
+  <path d="M60 106C60 94.9543 68.9543 86 80 86H156C167.046 86 176 94.9543 176 106V140C176 161.539 158.539 179 137 179H99C77.4609 179 60 161.539 60 140V106Z" fill="#16B9E8"/>
+  <path d="M79 98C82 71 101 56 118 56C135 56 154 71 157 98" stroke="#1C4554" stroke-width="11" stroke-linecap="round"/>
+  <path d="M82 120H154" stroke="white" stroke-width="10" stroke-linecap="round"/>
+  <path d="M93 145H143" stroke="white" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="94" cy="72" r="18" fill="#FFCA4F"/>
+  <circle cx="121" cy="65" r="19" fill="#FF5A47"/>
+  <circle cx="148" cy="73" r="18" fill="#35C46B"/>
+  <path d="M146 48C166 34 188 39 197 54C174 58 157 57 146 48Z" fill="#35C46B"/>
+  <path d="M150 48C161 50 174 52 190 54" stroke="#208F51" stroke-width="5" stroke-linecap="round"/>
+  <text x="230" y="103" fill="#143541" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif" font-size="58" font-weight="800">满篮鲜</text>
+  <text x="232" y="151" fill="#52707A" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif" font-size="25" font-weight="600">一篮鲜味，满满安心</text>
+  <path d="M231 174H515" stroke="#16B9E8" stroke-width="7" stroke-linecap="round"/>
+  <path d="M530 174H591" stroke="#35C46B" stroke-width="7" stroke-linecap="round"/>
+</svg>

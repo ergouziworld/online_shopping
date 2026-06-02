@@ -1,0 +1,42 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="egg1" cx="38%" cy="32%" r="65%">
+      <stop offset="0%" stop-color="#D4A86E"/>
+      <stop offset="100%" stop-color="#9E6B38"/>
+    </radialGradient>
+    <radialGradient id="egg2" cx="38%" cy="32%" r="65%">
+      <stop offset="0%" stop-color="#C49058"/>
+      <stop offset="100%" stop-color="#8A5A20"/>
+    </radialGradient>
+    <radialGradient id="egg3" cx="38%" cy="32%" r="65%">
+      <stop offset="0%" stop-color="#E8C498"/>
+      <stop offset="100%" stop-color="#B07840"/>
+    </radialGradient>
+  </defs>
+  <rect width="200" height="200" rx="24" fill="#FFFDE7"/>
+  <!-- Straw/nest -->
+  <ellipse cx="100" cy="168" rx="70" ry="16" fill="#C8A46A" opacity="0.3"/>
+  <path d="M38 164 Q60 156 90 164 Q120 156 150 164 Q172 156 188 164" fill="none" stroke="#A07030" stroke-width="2.5" opacity="0.45"/>
+  <path d="M30 170 Q54 162 84 170 Q114 162 144 170 Q164 162 182 170" fill="none" stroke="#A07030" stroke-width="2" opacity="0.4"/>
+  <path d="M34 176 Q62 168 92 176 Q122 168 152 176 Q168 170 178 176" fill="none" stroke="#A07030" stroke-width="2" opacity="0.35"/>
+
+  <!-- Back eggs (2) -->
+  <ellipse cx="62" cy="128" rx="28" ry="36" fill="url(#egg2)"/>
+  <ellipse cx="53" cy="113" rx="8" ry="12" fill="#DFBA82" opacity="0.55"/>
+  <!-- speckles -->
+  <circle cx="68" cy="132" r="2.5" fill="#7A5520" opacity="0.4"/>
+  <circle cx="58" cy="148" r="2" fill="#7A5520" opacity="0.35"/>
+
+  <ellipse cx="140" cy="122" rx="28" ry="36" fill="url(#egg2)"/>
+  <ellipse cx="131" cy="107" rx="8" ry="12" fill="#DFBA82" opacity="0.55"/>
+  <circle cx="146" cy="128" r="2.5" fill="#7A5520" opacity="0.4"/>
+
+  <!-- Front main egg -->
+  <ellipse cx="100" cy="116" rx="34" ry="44" fill="url(#egg1)"/>
+  <ellipse cx="88" cy="98" rx="10" ry="14" fill="#E8C498" opacity="0.6"/>
+  <!-- speckles on main egg -->
+  <circle cx="112" cy="112" r="3" fill="#7A5520" opacity="0.4"/>
+  <circle cx="106" cy="128" r="2.5" fill="#7A5520" opacity="0.35"/>
+  <circle cx="118" cy="122" r="2" fill="#7A5520" opacity="0.35"/>
+  <circle cx="96" cy="142" r="2" fill="#7A5520" opacity="0.3"/>
+</svg>

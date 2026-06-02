@@ -1,0 +1,14 @@
+<svg width="256" height="256" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">满篮鲜 icon</title>
+  <desc id="desc">Fresh basket icon for Manlanxian.</desc>
+  <rect width="256" height="256" rx="64" fill="#DDF7FF"/>
+  <path d="M48 110C48 95.6406 59.6406 84 74 84H182C196.359 84 208 95.6406 208 110V151C208 180.271 184.271 204 155 204H101C71.7289 204 48 180.271 48 151V110Z" fill="#16B9E8"/>
+  <path d="M76 100C80 65 105 46 128 46C151 46 176 65 180 100" stroke="#1C4554" stroke-width="14" stroke-linecap="round"/>
+  <path d="M78 127H178" stroke="white" stroke-width="13" stroke-linecap="round"/>
+  <path d="M94 162H162" stroke="white" stroke-width="13" stroke-linecap="round"/>
+  <circle cx="94" cy="69" r="23" fill="#FFCA4F"/>
+  <circle cx="129" cy="59" r="24" fill="#FF5A47"/>
+  <circle cx="165" cy="70" r="23" fill="#35C46B"/>
+  <path d="M162 36C190 18 220 26 231 47C199 53 176 51 162 36Z" fill="#35C46B"/>
+  <path d="M167 37C181 40 198 43 220 46" stroke="#208F51" stroke-width="6" stroke-linecap="round"/>
+</svg>

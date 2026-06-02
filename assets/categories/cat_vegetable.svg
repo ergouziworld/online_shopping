@@ -1,0 +1,46 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0%" stop-color="#E8F5E9"/>
+      <stop offset="100%" stop-color="#C8E6C9"/>
+    </linearGradient>
+    <radialGradient id="tomatoG" cx="35%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#FF7043"/>
+      <stop offset="100%" stop-color="#E53935"/>
+    </radialGradient>
+  </defs>
+  <rect width="200" height="200" rx="44" fill="url(#bg)"/>
+
+  <!-- Carrot (back-right) -->
+  <path d="M148 68 Q162 80 158 120 Q152 138 144 120 Q138 80 148 68Z" fill="#FF8F00"/>
+  <ellipse cx="148" cy="70" rx="8" ry="5" fill="#FF6F00" opacity="0.6"/>
+  <!-- Carrot leaves -->
+  <path d="M148 68 Q140 50 132 48 Q138 62 148 68Z" fill="#2E7D32"/>
+  <path d="M148 68 Q155 46 162 50 Q156 62 148 68Z" fill="#388E3C"/>
+  <path d="M148 68 Q147 44 154 40 Q153 56 148 68Z" fill="#43A047"/>
+
+  <!-- Main Broccoli -->
+  <!-- stem -->
+  <rect x="90" y="136" width="20" height="38" rx="8" fill="#8BC34A"/>
+  <!-- head florets -->
+  <circle cx="100" cy="130" r="22" fill="#4CAF50"/>
+  <circle cx="78" cy="122" r="18" fill="#43A047"/>
+  <circle cx="122" cy="122" r="18" fill="#43A047"/>
+  <circle cx="88" cy="108" r="16" fill="#388E3C"/>
+  <circle cx="112" cy="108" r="16" fill="#388E3C"/>
+  <circle cx="100" cy="104" r="18" fill="#2E7D32"/>
+  <!-- highlights -->
+  <circle cx="92" cy="100" r="5" fill="#66BB6A" opacity="0.6"/>
+  <circle cx="75" cy="118" r="4" fill="#66BB6A" opacity="0.5"/>
+
+  <!-- Tomato (front-left) -->
+  <circle cx="54" cy="138" r="28" fill="url(#tomatoG)"/>
+  <circle cx="46" cy="128" r="9" fill="#FF8A65" opacity="0.55"/>
+  <!-- tomato top -->
+  <path d="M44 112 Q54 104 64 112" fill="#4CAF50" stroke="none"/>
+  <path d="M50 112 Q54 100 58 112" fill="#388E3C" stroke="none"/>
+
+  <!-- Leaf (top accent) -->
+  <path d="M138 58 Q158 44 164 60 Q150 68 138 58Z" fill="#4CAF50" opacity="0.8"/>
+  <path d="M30 72 Q46 58 52 72 Q42 80 30 72Z" fill="#66BB6A" opacity="0.7"/>
+</svg>

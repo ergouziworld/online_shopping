@@ -1,0 +1,44 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="l1" cx="30%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#AED581"/>
+      <stop offset="100%" stop-color="#558B2F"/>
+    </radialGradient>
+    <radialGradient id="l2" cx="30%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#C5E1A5"/>
+      <stop offset="100%" stop-color="#689F38"/>
+    </radialGradient>
+    <radialGradient id="l3" cx="30%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#DCEDC8"/>
+      <stop offset="100%" stop-color="#8BC34A"/>
+    </radialGradient>
+  </defs>
+  <rect width="200" height="200" rx="24" fill="#F1F8E9"/>
+
+  <!-- Outer leaves -->
+  <path d="M100 170 Q58 140 42 100 Q36 62 62 52 Q82 44 96 66 Q100 72 100 80" fill="url(#l1)"/>
+  <path d="M58 80 Q46 64 54 56" fill="none" stroke="#33691E" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+
+  <path d="M100 170 Q142 140 158 100 Q164 62 138 52 Q118 44 104 66 Q100 72 100 80" fill="url(#l2)"/>
+  <path d="M142 80 Q154 64 146 56" fill="none" stroke="#33691E" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+
+  <!-- Mid leaves -->
+  <path d="M100 164 Q68 140 60 108 Q58 80 78 72 Q92 66 100 82" fill="url(#l2)"/>
+  <path d="M100 164 Q132 140 140 108 Q142 80 122 72 Q108 66 100 82" fill="url(#l1)"/>
+
+  <!-- Inner/heart leaves (lighter) -->
+  <path d="M100 158 Q80 138 78 116 Q78 98 92 92 Q100 88 100 96" fill="url(#l3)"/>
+  <path d="M100 158 Q120 138 122 116 Q122 98 108 92 Q100 88 100 96" fill="url(#l3)"/>
+
+  <!-- Center (pale yellow-green heart) -->
+  <ellipse cx="100" cy="122" rx="18" ry="26" fill="#F9FBE7"/>
+  <ellipse cx="100" cy="108" rx="14" ry="18" fill="#FFFDE7" opacity="0.8"/>
+
+  <!-- Root base -->
+  <ellipse cx="100" cy="168" rx="22" ry="8" fill="#A5D6A7" opacity="0.5"/>
+
+  <!-- Water droplets -->
+  <ellipse cx="68" cy="112" rx="4" ry="5" fill="#81D4FA" opacity="0.65"/>
+  <ellipse cx="132" cy="104" rx="3.5" ry="4.5" fill="#81D4FA" opacity="0.6"/>
+  <circle cx="86" cy="88" r="3" fill="#81D4FA" opacity="0.6"/>
+</svg>

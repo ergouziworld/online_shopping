@@ -1,0 +1,39 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0%" stop-color="#F5F5F5"/>
+      <stop offset="100%" stop-color="#E8E8E8"/>
+    </linearGradient>
+  </defs>
+  <rect width="200" height="200" rx="44" fill="url(#bg)"/>
+
+  <!-- 2x3 grid of mini category icons -->
+  <!-- Top-left: fruit (red) -->
+  <rect x="30" y="42" width="56" height="56" rx="14" fill="#FFE8E8"/>
+  <circle cx="58" cy="68" r="18" fill="#FF5252"/>
+  <ellipse cx="50" cy="61" rx="5" ry="7" fill="#FF8A80" opacity="0.55"/>
+  <path d="M58 50 Q61 42 68 38" fill="none" stroke="#5D3A1A" stroke-width="3" stroke-linecap="round"/>
+  <path d="M62 44 Q74 36 78 46 Q70 50 62 44Z" fill="#43A047"/>
+
+  <!-- Top-right: vegetable (green) -->
+  <rect x="114" y="42" width="56" height="56" rx="14" fill="#E8F5E9"/>
+  <circle cx="142" cy="70" r="10" fill="#388E3C"/>
+  <circle cx="132" cy="66" r="8" fill="#43A047"/>
+  <circle cx="152" cy="66" r="8" fill="#43A047"/>
+  <circle cx="137" cy="60" r="7" fill="#2E7D32"/>
+  <circle cx="147" cy="60" r="7" fill="#2E7D32"/>
+  <rect x="138" y="78" width="8" height="14" rx="3" fill="#8BC34A"/>
+
+  <!-- Middle-left: meat (orange) -->
+  <rect x="30" y="114" width="56" height="56" rx="14" fill="#FFF3E0"/>
+  <path d="M38 152 Q44 134 58 128 Q72 122 76 134 Q80 148 72 158 Q62 166 50 162 Q38 158 38 152Z" fill="#C62828"/>
+  <ellipse cx="52" cy="140" rx="8" ry="6" fill="#E57373" opacity="0.5"/>
+  <path d="M38 152 Q44 134 58 128 Q52 124 44 128" fill="none" stroke="#FFAB76" stroke-width="6" stroke-linecap="round" opacity="0.6"/>
+
+  <!-- Middle-right: eggs (yellow) -->
+  <rect x="114" y="114" width="56" height="56" rx="14" fill="#FFFDE7"/>
+  <ellipse cx="134" cy="152" rx="12" ry="15" fill="#D7A86E"/>
+  <ellipse cx="155" cy="148" rx="13" ry="16" fill="#E8C498"/>
+  <ellipse cx="142" cy="140" rx="14" ry="18" fill="#F5DEB3"/>
+  <ellipse cx="136" cy="132" rx="5" ry="7" fill="#FFFDE7" opacity="0.7"/>
+</svg>

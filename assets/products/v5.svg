@@ -1,0 +1,39 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="potato" cx="38%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#D4A85A"/>
+      <stop offset="100%" stop-color="#8D6528"/>
+    </radialGradient>
+    <radialGradient id="potato2" cx="38%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#C49A46"/>
+      <stop offset="100%" stop-color="#7A5520"/>
+    </radialGradient>
+  </defs>
+  <rect width="200" height="200" rx="24" fill="#FFF8E1"/>
+  <!-- Soil/earth hint -->
+  <ellipse cx="100" cy="172" rx="70" ry="16" fill="#A0784A" opacity="0.2"/>
+
+  <!-- Back potato -->
+  <path d="M138 80 Q166 80 172 108 Q176 134 156 154 Q138 168 124 156 Q110 140 118 112 Q124 84 138 80Z" fill="url(#potato2)"/>
+  <!-- eyes/spots on back potato -->
+  <ellipse cx="134" cy="112" rx="4" ry="3" fill="#6D4C0E" opacity="0.5"/>
+  <ellipse cx="150" cy="128" rx="3.5" ry="2.5" fill="#6D4C0E" opacity="0.45"/>
+  <ellipse cx="140" cy="140" rx="3" ry="2.5" fill="#6D4C0E" opacity="0.4"/>
+  <!-- texture -->
+  <path d="M124 100 Q140 92 156 100" fill="none" stroke="#A07030" stroke-width="1.5" opacity="0.4"/>
+  <path d="M120 118 Q138 110 158 118" fill="none" stroke="#A07030" stroke-width="1.5" opacity="0.35"/>
+
+  <!-- Main potato -->
+  <path d="M46 86 Q30 88 28 116 Q26 146 50 166 Q72 182 96 172 Q124 160 130 136 Q136 110 118 90 Q102 72 80 72 Q62 72 46 86Z" fill="url(#potato)"/>
+  <!-- Highlight -->
+  <ellipse cx="56" cy="104" rx="16" ry="22" fill="#E8C47A" opacity="0.55"/>
+  <!-- Eyes/sprout dots -->
+  <ellipse cx="68" cy="94" rx="5" ry="4" fill="#6D4C0E" opacity="0.5"/>
+  <ellipse cx="100" cy="84" rx="4.5" ry="3.5" fill="#6D4C0E" opacity="0.45"/>
+  <ellipse cx="116" cy="108" rx="4" ry="3" fill="#6D4C0E" opacity="0.4"/>
+  <ellipse cx="86" cy="158" rx="4" ry="3" fill="#6D4C0E" opacity="0.4"/>
+  <ellipse cx="60" cy="148" rx="4.5" ry="3.5" fill="#6D4C0E" opacity="0.45"/>
+  <!-- texture lines -->
+  <path d="M48 108 Q74 96 100 104" fill="none" stroke="#B08040" stroke-width="1.5" opacity="0.4"/>
+  <path d="M44 128 Q72 118 100 126" fill="none" stroke="#B08040" stroke-width="1.5" opacity="0.35"/>
+</svg>

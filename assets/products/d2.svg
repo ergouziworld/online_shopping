@@ -1,0 +1,43 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="cup" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F3E5F5"/>
+    </linearGradient>
+    <radialGradient id="yogurt" cx="50%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#FAFAFA"/>
+      <stop offset="100%" stop-color="#F5F5F5"/>
+    </radialGradient>
+  </defs>
+  <rect width="200" height="200" rx="24" fill="#EFF8FF"/>
+  <!-- 4 yogurt cups in a pack -->
+  <!-- Cup shadow -->
+  <ellipse cx="100" cy="172" rx="66" ry="10" fill="#CE93D8" opacity="0.3"/>
+
+  <!-- Cup grid: 2x2 -->
+  <!-- Top-left cup -->
+  <path d="M42 80 L48 148 L86 148 L92 80Z" fill="url(#cup)" stroke="#E1BEE7" stroke-width="1.5"/>
+  <rect x="40" y="74" width="54" height="12" rx="4" fill="#9C27B0"/>
+  <rect x="42" y="84" width="50" height="24" rx="0" fill="#CE93D8" opacity="0.6"/>
+  <text x="67" y="100" text-anchor="middle" font-size="8" fill="white" font-weight="bold" font-family="Arial">酸奶</text>
+  <ellipse cx="67" cy="148" rx="22" ry="8" fill="#E1BEE7" opacity="0.5"/>
+
+  <!-- Top-right cup -->
+  <path d="M108 80 L114 148 L152 148 L158 80Z" fill="url(#cup)" stroke="#E1BEE7" stroke-width="1.5"/>
+  <rect x="106" y="74" width="54" height="12" rx="4" fill="#7B1FA2"/>
+  <rect x="108" y="84" width="50" height="24" rx="0" fill="#BA68C8" opacity="0.6"/>
+  <text x="133" y="100" text-anchor="middle" font-size="8" fill="white" font-weight="bold" font-family="Arial">酸奶</text>
+  <ellipse cx="133" cy="148" rx="22" ry="8" fill="#CE93D8" opacity="0.5"/>
+
+  <!-- Yogurt content visible at top of cups -->
+  <ellipse cx="67" cy="90" rx="23" ry="7" fill="url(#yogurt)"/>
+  <ellipse cx="133" cy="90" rx="23" ry="7" fill="url(#yogurt)"/>
+
+  <!-- Foil lid reflections -->
+  <ellipse cx="60" cy="80" rx="8" ry="3" fill="white" opacity="0.5"/>
+  <ellipse cx="126" cy="80" rx="8" ry="3" fill="white" opacity="0.5"/>
+
+  <!-- Pack band connecting all 4 -->
+  <rect x="36" y="110" width="128" height="10" rx="4" fill="#9C27B0" opacity="0.2"/>
+  <text x="100" y="118" text-anchor="middle" font-size="7" fill="#6A1B9A" font-family="Arial">4杯装</text>
+</svg>

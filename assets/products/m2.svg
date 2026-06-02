@@ -1,0 +1,31 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="breast" cx="38%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FFCC80"/>
+      <stop offset="100%" stop-color="#E65100"/>
+    </radialGradient>
+  </defs>
+  <rect width="200" height="200" rx="24" fill="#FFF3E0"/>
+  <!-- Shadow -->
+  <ellipse cx="100" cy="172" rx="68" ry="12" fill="#FFE0B2" opacity="0.5"/>
+
+  <!-- Main chicken breast shape -->
+  <path d="M46 80 Q50 56 74 48 Q100 40 124 52 Q152 66 162 94 Q172 124 158 150 Q144 172 118 174 Q90 176 68 160 Q44 140 38 112 Q32 90 46 80Z" fill="url(#breast)"/>
+
+  <!-- Tendon/texture lines -->
+  <path d="M70 70 Q96 60 124 74" fill="none" stroke="#EF8C00" stroke-width="2" opacity="0.4"/>
+  <path d="M58 92 Q88 80 120 88" fill="none" stroke="#EF8C00" stroke-width="2" opacity="0.35"/>
+  <path d="M50 112 Q82 100 118 106" fill="none" stroke="#EF8C00" stroke-width="1.5" opacity="0.3"/>
+  <path d="M50 132 Q78 122 116 128" fill="none" stroke="#EF8C00" stroke-width="1.5" opacity="0.3"/>
+  <path d="M58 152 Q82 144 114 148" fill="none" stroke="#EF8C00" stroke-width="1.5" opacity="0.25"/>
+
+  <!-- Highlight -->
+  <ellipse cx="72" cy="90" rx="18" ry="24" fill="#FFE0A8" opacity="0.6"/>
+  <!-- Center ridge -->
+  <path d="M90 52 Q96 80 100 120 Q102 148 100 166" fill="none" stroke="#F4A418" stroke-width="3" stroke-linecap="round" opacity="0.35"/>
+
+  <!-- Small fat deposits -->
+  <ellipse cx="134" cy="72" rx="8" ry="5" fill="#FFF3E0" opacity="0.7"/>
+  <ellipse cx="148" cy="106" rx="6" ry="4" fill="#FFF3E0" opacity="0.6"/>
+  <ellipse cx="60" cy="148" rx="7" ry="4.5" fill="#FFF3E0" opacity="0.6"/>
+</svg>

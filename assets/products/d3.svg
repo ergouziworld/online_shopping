@@ -1,0 +1,47 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="cheese" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFEE58"/>
+      <stop offset="100%" stop-color="#F9A825"/>
+    </linearGradient>
+    <linearGradient id="cheese2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFD740"/>
+      <stop offset="100%" stop-color="#FF8F00"/>
+    </linearGradient>
+  </defs>
+  <rect width="200" height="200" rx="24" fill="#FFF3E0"/>
+
+  <!-- Stack of cheese slices -->
+  <!-- Back slices edge (showing stack) -->
+  <rect x="36" y="88" width="128" height="8" rx="2" fill="#F9A825" opacity="0.5"/>
+  <rect x="36" y="96" width="128" height="8" rx="2" fill="#FFB300" opacity="0.5"/>
+  <rect x="36" y="104" width="128" height="8" rx="2" fill="#FFA000" opacity="0.5"/>
+
+  <!-- Main slice (front) - individually wrapped -->
+  <!-- Wrapper edges -->
+  <rect x="32" y="80" width="136" height="80" rx="4" fill="white" stroke="#FFB300" stroke-width="1.5"/>
+  <!-- Slice itself -->
+  <rect x="40" y="88" width="120" height="64" rx="3" fill="url(#cheese)"/>
+  <!-- Wrap fold hints -->
+  <path d="M32 80 L40 88" stroke="#FFB300" stroke-width="1.5"/>
+  <path d="M168 80 L160 88" stroke="#FFB300" stroke-width="1.5"/>
+  <path d="M32 160 L40 152" stroke="#FFB300" stroke-width="1.5"/>
+  <path d="M168 160 L160 152" stroke="#FFB300" stroke-width="1.5"/>
+
+  <!-- Cheese holes (Swiss style) -->
+  <ellipse cx="76" cy="114" rx="10" ry="8" fill="#F9A825" opacity="0.4"/>
+  <ellipse cx="110" cy="108" rx="8" ry="7" fill="#F9A825" opacity="0.4"/>
+  <ellipse cx="138" cy="124" rx="9" ry="7" fill="#F9A825" opacity="0.4"/>
+  <ellipse cx="60" cy="132" rx="7" ry="6" fill="#F9A825" opacity="0.35"/>
+  <ellipse cx="96" cy="136" rx="8" ry="6" fill="#F9A825" opacity="0.35"/>
+
+  <!-- Highlight on cheese -->
+  <rect x="44" y="90" width="40" height="14" rx="2" fill="#FFF9C4" opacity="0.55"/>
+
+  <!-- "进口" tag -->
+  <rect x="32" y="56" width="50" height="20" rx="6" fill="#FF6F00"/>
+  <text x="57" y="70" text-anchor="middle" font-size="10" fill="white" font-weight="bold" font-family="Arial">进口</text>
+
+  <!-- Cheese count -->
+  <text x="100" y="174" text-anchor="middle" font-size="9" fill="#E65100" font-family="Arial">10片/盒</text>
+</svg>

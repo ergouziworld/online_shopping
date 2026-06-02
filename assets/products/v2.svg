@@ -1,0 +1,41 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="cap" cx="40%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#FAFAFA"/>
+      <stop offset="100%" stop-color="#BDBDBD"/>
+    </radialGradient>
+    <radialGradient id="cap2" cx="40%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#F5F5F5"/>
+      <stop offset="100%" stop-color="#9E9E9E"/>
+    </radialGradient>
+  </defs>
+  <rect width="200" height="200" rx="24" fill="#F5F5F5"/>
+  <!-- Bundle of enoki mushrooms -->
+  <!-- Stems (many thin white stems) -->
+  <rect x="86" y="110" width="5" height="66" rx="2.5" fill="#FAFAFA"/>
+  <rect x="93" y="106" width="5" height="68" rx="2.5" fill="#F5F5F5"/>
+  <rect x="100" y="108" width="5" height="66" rx="2.5" fill="#FAFAFA"/>
+  <rect x="107" y="104" width="5" height="68" rx="2.5" fill="#F5F5F5"/>
+  <rect x="114" y="110" width="5" height="64" rx="2.5" fill="#FAFAFA"/>
+  <rect x="78" y="114" width="4" height="60" rx="2" fill="#F0F0F0"/>
+  <rect x="122" y="114" width="4" height="60" rx="2" fill="#F0F0F0"/>
+  <rect x="70" y="120" width="4" height="54" rx="2" fill="#E8E8E8"/>
+  <rect x="130" y="120" width="4" height="54" rx="2" fill="#E8E8E8"/>
+
+  <!-- Base wrap -->
+  <rect x="62" y="148" width="76" height="26" rx="8" fill="#F9F9F9" stroke="#E0E0E0" stroke-width="1.5"/>
+  <path d="M64 158 Q100 152 136 158" fill="none" stroke="#BDBDBD" stroke-width="1.5" opacity="0.6"/>
+
+  <!-- Mushroom caps (small round, at tops) -->
+  <ellipse cx="88" cy="110" rx="10" ry="7" fill="url(#cap)"/>
+  <ellipse cx="95" cy="106" rx="10" ry="7" fill="url(#cap2)"/>
+  <ellipse cx="102" cy="108" rx="10" ry="7" fill="url(#cap)"/>
+  <ellipse cx="109" cy="104" rx="10" ry="7" fill="url(#cap2)"/>
+  <ellipse cx="116" cy="110" rx="10" ry="7" fill="url(#cap)"/>
+  <ellipse cx="80" cy="114" rx="8" ry="6" fill="url(#cap2)"/>
+  <ellipse cx="124" cy="114" rx="8" ry="6" fill="url(#cap2)"/>
+  <!-- highlight on caps -->
+  <ellipse cx="85" cy="107" rx="3" ry="2.5" fill="white" opacity="0.7"/>
+  <ellipse cx="100" cy="105" rx="3" ry="2.5" fill="white" opacity="0.7"/>
+  <ellipse cx="113" cy="107" rx="3" ry="2.5" fill="white" opacity="0.7"/>
+</svg>

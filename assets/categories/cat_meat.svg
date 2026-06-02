@@ -1,0 +1,40 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0%" stop-color="#FFF3E0"/>
+      <stop offset="100%" stop-color="#FFE0C8"/>
+    </linearGradient>
+    <radialGradient id="steak" cx="38%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#C62828"/>
+      <stop offset="100%" stop-color="#8D1010"/>
+    </radialGradient>
+    <radialGradient id="chicken" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FFC87A"/>
+      <stop offset="100%" stop-color="#E8962A"/>
+    </radialGradient>
+  </defs>
+  <rect width="200" height="200" rx="44" fill="url(#bg)"/>
+
+  <!-- Chicken drumstick (back) -->
+  <ellipse cx="148" cy="80" rx="28" ry="22" fill="url(#chicken)"/>
+  <ellipse cx="140" cy="74" rx="10" ry="8" fill="#FFE0A0" opacity="0.6"/>
+  <!-- bone -->
+  <path d="M148 100 Q152 120 150 148" fill="none" stroke="#F5DEB3" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="150" cy="150" r="10" fill="#F5DEB3"/>
+
+  <!-- Fat marble stripes on steak -->
+  <!-- Main steak -->
+  <path d="M38 100 Q44 72 80 66 Q124 62 152 80 Q168 96 162 130 Q156 158 118 164 Q76 170 52 152 Q28 134 38 100Z" fill="url(#steak)"/>
+  <!-- Fat marbling -->
+  <path d="M64 86 Q90 80 116 88" fill="none" stroke="#FFCCBC" stroke-width="5" stroke-linecap="round" opacity="0.7"/>
+  <path d="M72 100 Q98 94 128 102" fill="none" stroke="#FFCCBC" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
+  <path d="M62 116 Q88 110 118 118" fill="none" stroke="#FFCCBC" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
+  <path d="M68 132 Q92 126 116 134" fill="none" stroke="#FFCCBC" stroke-width="3.5" stroke-linecap="round" opacity="0.5"/>
+  <!-- steak highlight -->
+  <ellipse cx="78" cy="96" rx="16" ry="12" fill="#E53935" opacity="0.4"/>
+  <!-- Fat cap border -->
+  <path d="M38 100 Q44 72 80 66 Q100 62 116 68" fill="none" stroke="#FFAB76" stroke-width="12" stroke-linecap="round" opacity="0.7"/>
+  <!-- bone sticking out -->
+  <path d="M54 148 Q46 162 42 172" fill="none" stroke="#FFF3E0" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="40" cy="174" r="10" fill="#FFF3E0"/>
+</svg>

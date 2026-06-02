@@ -1,0 +1,42 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#FFFDE7"/>
+      <stop offset="100%" stop-color="#FFF9C4"/>
+    </linearGradient>
+    <radialGradient id="eggBrown" cx="38%" cy="32%" r="65%">
+      <stop offset="0%" stop-color="#D7A86E"/>
+      <stop offset="100%" stop-color="#9E6B38"/>
+    </radialGradient>
+    <radialGradient id="eggWhite" cx="38%" cy="32%" r="65%">
+      <stop offset="0%" stop-color="#FFFDE7"/>
+      <stop offset="100%" stop-color="#F5E9C8"/>
+    </radialGradient>
+    <radialGradient id="eggCream" cx="38%" cy="32%" r="65%">
+      <stop offset="0%" stop-color="#FFF8E1"/>
+      <stop offset="100%" stop-color="#FFE082"/>
+    </radialGradient>
+  </defs>
+  <rect width="200" height="200" rx="44" fill="url(#bg)"/>
+
+  <!-- Nest/straw base -->
+  <ellipse cx="100" cy="158" rx="64" ry="20" fill="#D4A853" opacity="0.35"/>
+  <path d="M42 156 Q60 148 80 158 Q100 148 120 158 Q140 148 158 156" fill="none" stroke="#A0774A" stroke-width="3" opacity="0.5"/>
+  <path d="M38 160 Q58 152 78 162 Q98 152 118 162 Q138 152 160 160" fill="none" stroke="#A0774A" stroke-width="2.5" opacity="0.4"/>
+
+  <!-- Back egg (right) -->
+  <ellipse cx="140" cy="126" rx="28" ry="36" fill="url(#eggBrown)"/>
+  <ellipse cx="132" cy="114" rx="9" ry="13" fill="#E8C49A" opacity="0.55"/>
+
+  <!-- Back egg (left) -->
+  <ellipse cx="62" cy="122" rx="26" ry="34" fill="url(#eggCream)"/>
+  <ellipse cx="54" cy="110" rx="8" ry="11" fill="#FFF3B0" opacity="0.6"/>
+
+  <!-- Main egg (center-front) -->
+  <ellipse cx="100" cy="110" rx="34" ry="44" fill="url(#eggWhite)"/>
+  <ellipse cx="88" cy="94" rx="11" ry="15" fill="#FFFDE7" opacity="0.7"/>
+  <!-- speckles on main egg -->
+  <circle cx="110" cy="112" r="2.5" fill="#D4A853" opacity="0.4"/>
+  <circle cx="106" cy="124" r="2" fill="#D4A853" opacity="0.3"/>
+  <circle cx="116" cy="118" r="2" fill="#D4A853" opacity="0.35"/>
+</svg>

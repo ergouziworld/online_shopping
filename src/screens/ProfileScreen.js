@@ -1,280 +1,573 @@
-import React from 'react';
+import React, { useMemo, useState } from 'react';
 import {
-  View, Text, ScrollView, TouchableOpacity,
-  StyleSheet, Alert,
+  Alert, Modal, Text, TextInput, ScrollView, TouchableOpacity, StyleSheet, View,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
+import { Ionicons } from '@expo/vector-icons';
+import { demoUsers, useAuth } from '../context/AuthContext';
+import { useCart } from '../context/CartContext';
 
 const C = {
-  primary: '#0D9EFF',
-  red: '#FF4D4F',
-  gold: '#FFC53D',
-  bg: '#F5F7FA',
+  primary: '#0B9F78',
+  primarySoft: '#EAF7F2',
+  bg: '#F6F7F5',
   white: '#FFFFFF',
-  text: '#1A1A1A',
-  sub: '#8C8C8C',
-  border: '#EBEBEB',
-  memberBg: '#1A1A2E',
+  text: '#1F2A26',
+  sub: '#73807A',
+  border: '#E2E8E4',
+  red: '#E94B35',
 };
 
-const ORDER_STATUS = [
-  { icon: 'wallet-outline', label: '待付款' },
-  { icon: 'cube-outline', label: '待发货' },
-  { icon: 'bicycle-outline', label: '待收货' },
-  { icon: 'star-outline', label: '待评价' },
-  { icon: 'return-down-back-outline', label: '退款/售后' },
-  { icon: 'list-outline', label: '全部订单' },
+const orders = [
+  { key: 'unpaid', icon: 'wallet-outline', label: '待付款' },
+  { key: 'pending', icon: 'cube-outline', label: '待发货' },
+  { key: 'shipping', icon: 'bicycle-outline', label: '待收货' },
+  { key: 'service', icon: 'chatbox-outline', label: '售后' },
 ];
 
-const TOOLS = [
-  { emoji: '📍', label: '收货地址' },
-  { emoji: '🎧', label: '客服中心' },
-  { emoji: '🧾', label: '发票中心' },
-  { emoji: '⭐', label: '我的收藏' },
-  { emoji: '🏢', label: '企业商城' },
-  { emoji: '🎁', label: '优惠券' },
-  { emoji: '💰', label: '我的积分' },
-  { emoji: '📋', label: '购买记录' },
+const tools = [
+  { icon: 'location-outline', label: '收货地址' },
+  { icon: 'document-text-outline', label: '检测报告' },
+  { icon: 'heart-outline', label: '常购清单' },
+  { icon: 'headset-outline', label: '联系客服' },
 ];
+
+const initialForm = {
+  name: '',
+  phone: '',
+  password: '',
+  address: '',
+};
 
 export default function ProfileScreen() {
-  const noop = () => Alert.alert('提示', '该功能正在开发中~');
+  const {
+    currentUser, displayUser, isLoggedIn, login, logout, register,
+  } = useAuth();
+  const { getTotalCount, getTotalPrice } = useCart();
+  const [authVisible, setAuthVisible] = useState(false);
+  const [authMode, setAuthMode] = useState('login');
+  const [accepted, setAccepted] = useState(true);
+  const [form, setForm] = useState(initialForm);
+  const [formError, setFormError] = useState('');
+
+  const cartCount = getTotalCount();
+  const cartTotal = getTotalPrice();
+  const avatarText = displayUser.name.slice(0, 1);
+  const sessionText = isLoggedIn ? 'Cookie 会话已保存' : '登录后自动保存会话';
+
+  const orderTotal = useMemo(
+    () => orders.reduce((sum, item) => sum + displayUser.orders[item.key], 0),
+    [displayUser.orders]
+  );
+
+  const openAuth = (mode = 'login') => {
+    setAuthMode(mode);
+    setAccepted(true);
+    setFormError('');
+    setForm(initialForm);
+    setAuthVisible(true);
+  };
+
+  const closeAuth = () => {
+    setAuthVisible(false);
+    setFormError('');
+  };
+
+  const updateForm = (key, value) => {
+    setForm(prev => ({ ...prev, [key]: value }));
+  };
+
+  const fillDemo = (user) => {
+    setAuthMode('login');
+    setForm({
+      name: '',
+      phone: user.phone.replace(/\s/g, ''),
+      password: user.password,
+      address: '',
+    });
+    setFormError('');
+  };
+
+  const submitAuth = () => {
+    if (!accepted) {
+      setFormError('请先同意用户协议和隐私政策');
+      return;
+    }
+    const result = authMode === 'login' ? login(form) : register(form);
+    if (!result.ok) {
+      setFormError(result.message);
+      return;
+    }
+    closeAuth();
+    Alert.alert(authMode === 'login' ? '登录成功' : '注册成功', '账号会话已保存。');
+  };
 
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
-      <ScrollView showsVerticalScrollIndicator={false}>
-        {/* 用户信息头 */}
-        <View style={styles.userHeader}>
-          <View style={styles.avatarWrap}>
-            <Text style={styles.avatarEmoji}>👨‍🍳</Text>
+      <ScrollView style={styles.page} showsVerticalScrollIndicator={false}>
+        <View style={styles.header}>
+          <View style={styles.avatar}>
+            <Text style={styles.avatarText}>{avatarText}</Text>
           </View>
           <View style={styles.userInfo}>
-            <Text style={styles.userName}>鲜食达人</Text>
-            <Text style={styles.userId}>ID：fresh_2026</Text>
+            <View style={styles.nameRow}>
+              <Text style={styles.name}>{displayUser.name}</Text>
+              <Text style={styles.level}>{displayUser.level}</Text>
+            </View>
+            <Text style={styles.desc}>{displayUser.phone}</Text>
+            <Text style={styles.sessionText}>{sessionText}</Text>
           </View>
-          <View style={styles.headerRight}>
-            <TouchableOpacity style={styles.iconBtn} onPress={noop}>
-              <Ionicons name="settings-outline" size={22} color={C.text} />
+          {isLoggedIn ? (
+            <TouchableOpacity style={styles.headerAction} onPress={logout}>
+              <Text style={styles.headerActionText}>退出</Text>
             </TouchableOpacity>
-            <TouchableOpacity style={styles.iconBtn} onPress={noop}>
-              <Ionicons name="chatbubble-outline" size={22} color={C.text} />
+          ) : (
+            <TouchableOpacity style={styles.headerActionPrimary} onPress={() => openAuth('login')}>
+              <Text style={styles.headerActionPrimaryText}>登录</Text>
             </TouchableOpacity>
-            <TouchableOpacity style={[styles.iconBtn, styles.qrBtn]} onPress={noop}>
-              <Ionicons name="qr-code-outline" size={20} color={C.white} />
-              <Text style={styles.qrText}>付款码</Text>
-            </TouchableOpacity>
+          )}
+        </View>
+
+        <View style={styles.card}>
+          <Text style={styles.cardTitle}>账号安全</Text>
+          {isLoggedIn ? (
+            <>
+              <View style={styles.securityRow}>
+                <Text style={styles.securityLabel}>登录手机</Text>
+                <Text style={styles.securityValue}>{currentUser.phone}</Text>
+              </View>
+              <View style={styles.securityRow}>
+                <Text style={styles.securityLabel}>收货地址</Text>
+                <Text style={styles.securityValue}>{currentUser.address}</Text>
+              </View>
+              <View style={styles.securityRow}>
+                <Text style={styles.securityLabel}>会话状态</Text>
+                <Text style={styles.cookieValue}>Cookie 已登录</Text>
+              </View>
+            </>
+          ) : (
+            <>
+              <Text style={styles.loginCopy}>登录后，购物车、订单、常购清单会按手机号单独保存。</Text>
+              <View style={styles.loginActions}>
+                <TouchableOpacity style={styles.loginButton} onPress={() => openAuth('login')}>
+                  <Text style={styles.loginButtonText}>登录账号</Text>
+                </TouchableOpacity>
+                <TouchableOpacity style={styles.registerButton} onPress={() => openAuth('register')}>
+                  <Text style={styles.registerButtonText}>注册</Text>
+                </TouchableOpacity>
+              </View>
+            </>
+          )}
+        </View>
+
+        <View style={styles.statsCard}>
+          <View style={styles.statItem}>
+            <Text style={styles.statValue}>{displayUser.coupons}</Text>
+            <Text style={styles.statLabel}>红包卡券</Text>
+          </View>
+          <View style={styles.statItem}>
+            <Text style={styles.statValue}>{displayUser.points}</Text>
+            <Text style={styles.statLabel}>我的积分</Text>
+          </View>
+          <View style={styles.statItem}>
+            <Text style={styles.statValue}>{cartCount}</Text>
+            <Text style={styles.statLabel}>购物车件数</Text>
+          </View>
+          <View style={styles.statItem}>
+            <Text style={styles.statValue}>¥{cartTotal.toFixed(0)}</Text>
+            <Text style={styles.statLabel}>当前合计</Text>
           </View>
         </View>
 
-        {/* 会员卡 */}
-        <TouchableOpacity style={styles.memberCard} onPress={noop} activeOpacity={0.9}>
-          <View style={styles.memberLeft}>
-            <Text style={styles.memberIcon}>👑</Text>
-            <Text style={styles.memberTitle}>鲜享会员</Text>
-            <Text style={styles.memberSub}>开通可省¥1200/年</Text>
+        <View style={styles.card}>
+          <View style={styles.cardTitleRow}>
+            <Text style={styles.cardTitle}>我的订单</Text>
+            <Text style={styles.cardMeta}>共 {orderTotal} 单</Text>
           </View>
-          <View style={styles.memberRight}>
-            <View style={styles.memberBenefits}>
-              <View style={styles.benefit}>
-                <Text style={styles.benefitTitle}>会员88折</Text>
-                <Text style={styles.benefitSub}>全场商品</Text>
-              </View>
-              <View style={styles.benefitDivider} />
-              <View style={styles.benefit}>
-                <Text style={styles.benefitTitle}>免费领菜</Text>
-                <Text style={styles.benefitSub}>每周1次</Text>
-              </View>
-              <View style={styles.benefitDivider} />
-              <View style={styles.benefit}>
-                <Text style={styles.benefitTitle}>免运费</Text>
-                <Text style={styles.benefitSub}>无门槛</Text>
-              </View>
-            </View>
+          <View style={styles.orderGrid}>
+            {orders.map((item) => (
+              <TouchableOpacity key={item.label} style={styles.orderItem}>
+                <View>
+                  <Ionicons name={item.icon} size={23} color={C.text} />
+                  {displayUser.orders[item.key] > 0 && (
+                    <View style={styles.orderBadge}>
+                      <Text style={styles.orderBadgeText}>{displayUser.orders[item.key]}</Text>
+                    </View>
+                  )}
+                </View>
+                <Text style={styles.orderText}>{item.label}</Text>
+              </TouchableOpacity>
+            ))}
           </View>
-          <TouchableOpacity style={styles.memberOpenBtn} onPress={noop}>
-            <Text style={styles.memberOpenText}>立即开通</Text>
-          </TouchableOpacity>
-        </TouchableOpacity>
+        </View>
 
-        {/* 资产栏 */}
-        <View style={styles.assetsCard}>
-          {[
-            { label: '红包卡券', value: '0张' },
-            { label: '我的积分', value: '0' },
-            { label: '我的钱包', value: '¥0' },
-            { label: '省钱卡', value: '开通省¥75' },
-          ].map((item, i) => (
-            <TouchableOpacity key={i} style={styles.assetItem} onPress={noop}>
-              <Text style={styles.assetValue}>{item.value}</Text>
-              <Text style={styles.assetLabel}>{item.label}</Text>
+        <View style={styles.card}>
+          <Text style={styles.cardTitle}>常用功能</Text>
+          {tools.map((item) => (
+            <TouchableOpacity key={item.label} style={styles.toolRow}>
+              <Ionicons name={item.icon} size={21} color={C.primary} />
+              <Text style={styles.toolText}>{item.label}</Text>
+              <View style={{ flex: 1 }} />
+              <Ionicons name="chevron-forward" size={18} color={C.sub} />
             </TouchableOpacity>
           ))}
         </View>
 
-        {/* 我的订单 */}
-        <View style={styles.card}>
-          <View style={styles.cardHeader}>
-            <Text style={styles.cardTitle}>我的订单</Text>
-            <TouchableOpacity onPress={noop}>
-              <Text style={styles.cardMore}>全部订单 ›</Text>
+        <View style={styles.note}>
+          <Text style={styles.noteTitle}>平台承诺</Text>
+          <Text style={styles.noteText}>农户可以入驻，但商品信息、检测报告和售后标准由平台统一管理。</Text>
+        </View>
+
+        <View style={{ height: 96 }} />
+      </ScrollView>
+
+      <Modal
+        visible={authVisible}
+        transparent
+        animationType="fade"
+        onRequestClose={closeAuth}
+      >
+        <View style={styles.modalOverlay}>
+          <View style={styles.authSheet}>
+            <View style={styles.authHead}>
+              <Text style={styles.authTitle}>满篮鲜账号</Text>
+              <TouchableOpacity style={styles.closeButton} onPress={closeAuth}>
+                <Ionicons name="close" size={22} color={C.text} />
+              </TouchableOpacity>
+            </View>
+
+            <View style={styles.modeTabs}>
+              <TouchableOpacity
+                style={[styles.modeTab, authMode === 'login' && styles.modeTabActive]}
+                onPress={() => {
+                  setAuthMode('login');
+                  setFormError('');
+                }}
+              >
+                <Text style={[styles.modeText, authMode === 'login' && styles.modeTextActive]}>
+                  登录
+                </Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                style={[styles.modeTab, authMode === 'register' && styles.modeTabActive]}
+                onPress={() => {
+                  setAuthMode('register');
+                  setFormError('');
+                }}
+              >
+                <Text style={[styles.modeText, authMode === 'register' && styles.modeTextActive]}>
+                  注册
+                </Text>
+              </TouchableOpacity>
+            </View>
+
+            {authMode === 'register' && (
+              <TextInput
+                style={styles.input}
+                value={form.name}
+                onChangeText={(value) => updateForm('name', value)}
+                placeholder="昵称"
+                placeholderTextColor={C.sub}
+              />
+            )}
+            <TextInput
+              style={styles.input}
+              value={form.phone}
+              onChangeText={(value) => updateForm('phone', value)}
+              placeholder="手机号"
+              placeholderTextColor={C.sub}
+              keyboardType="phone-pad"
+            />
+            <TextInput
+              style={styles.input}
+              value={form.password}
+              onChangeText={(value) => updateForm('password', value)}
+              placeholder="密码"
+              placeholderTextColor={C.sub}
+              secureTextEntry
+            />
+            {authMode === 'register' && (
+              <TextInput
+                style={styles.input}
+                value={form.address}
+                onChangeText={(value) => updateForm('address', value)}
+                placeholder="默认收货地址"
+                placeholderTextColor={C.sub}
+              />
+            )}
+
+            {authMode === 'login' && (
+              <View style={styles.demoWrap}>
+                <Text style={styles.demoTitle}>示例账号</Text>
+                <View style={styles.demoButtons}>
+                  {demoUsers.map((user) => (
+                    <TouchableOpacity key={user.id} style={styles.demoButton} onPress={() => fillDemo(user)}>
+                      <Text style={styles.demoButtonText}>{user.name}</Text>
+                    </TouchableOpacity>
+                  ))}
+                </View>
+              </View>
+            )}
+
+            <TouchableOpacity
+              style={styles.agreementRow}
+              onPress={() => setAccepted(prev => !prev)}
+              activeOpacity={0.75}
+            >
+              <Ionicons
+                name={accepted ? 'checkmark-circle' : 'ellipse-outline'}
+                size={18}
+                color={accepted ? C.primary : C.sub}
+              />
+              <Text style={styles.agreementText}>同意《用户协议》和《隐私政策》</Text>
+            </TouchableOpacity>
+
+            {!!formError && <Text style={styles.errorText}>{formError}</Text>}
+
+            <TouchableOpacity style={styles.submitButton} onPress={submitAuth}>
+              <Text style={styles.submitText}>{authMode === 'login' ? '登录' : '注册并登录'}</Text>
             </TouchableOpacity>
           </View>
-          <View style={styles.orderRow}>
-            {ORDER_STATUS.map((item, i) => (
-              <TouchableOpacity key={i} style={styles.orderItem} onPress={noop}>
-                <Ionicons name={item.icon} size={26} color={C.text} />
-                <Text style={styles.orderLabel}>{item.label}</Text>
-              </TouchableOpacity>
-            ))}
-          </View>
         </View>
-
-        {/* 通知提示 */}
-        <TouchableOpacity style={styles.noticeBar} onPress={noop}>
-          <Ionicons name="notifications-outline" size={16} color={C.primary} />
-          <Text style={styles.noticeText}>  打开消息通知，及时获取订单配送信息</Text>
-          <View style={{ flex: 1 }} />
-          <TouchableOpacity style={styles.noticeBtn} onPress={noop}>
-            <Text style={styles.noticeBtnText}>去开启</Text>
-          </TouchableOpacity>
-        </TouchableOpacity>
-
-        {/* 活动区 */}
-        <View style={styles.card}>
-          <View style={styles.activityGrid}>
-            {[
-              { emoji: '👥', label: '万人团', bg: '#FFF0F6' },
-              { emoji: '⚡', label: '9.9秒杀', bg: '#FFF7E6' },
-              { emoji: '💸', label: '满减活动', bg: '#F6FFED' },
-              { emoji: '🎁', label: '买1送1', bg: '#E6F7FF' },
-            ].map((item, i) => (
-              <TouchableOpacity key={i} style={[styles.activityItem, { backgroundColor: item.bg }]} onPress={noop}>
-                <Text style={styles.activityEmoji}>{item.emoji}</Text>
-                <Text style={styles.activityLabel}>{item.label}</Text>
-              </TouchableOpacity>
-            ))}
-          </View>
-        </View>
-
-        {/* 工具网格 */}
-        <View style={styles.card}>
-          <View style={styles.toolGrid}>
-            {TOOLS.map((item, i) => (
-              <TouchableOpacity key={i} style={styles.toolItem} onPress={noop}>
-                <Text style={styles.toolEmoji}>{item.emoji}</Text>
-                <Text style={styles.toolLabel}>{item.label}</Text>
-              </TouchableOpacity>
-            ))}
-          </View>
-        </View>
-
-        <View style={{ height: 90 }} />
-      </ScrollView>
+      </Modal>
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: C.bg },
-
-  // 用户头部
-  userHeader: {
-    flexDirection: 'row', alignItems: 'center',
-    paddingHorizontal: 16, paddingVertical: 16,
+  page: { flex: 1 },
+  header: {
+    padding: 18,
     backgroundColor: C.white,
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderBottomWidth: 1,
+    borderBottomColor: C.border,
   },
-  avatarWrap: {
-    width: 60, height: 60, borderRadius: 30,
-    backgroundColor: '#E8F4FF', alignItems: 'center', justifyContent: 'center',
+  avatar: {
+    width: 56,
+    height: 56,
+    borderRadius: 28,
+    backgroundColor: C.primary,
+    alignItems: 'center',
+    justifyContent: 'center',
     marginRight: 12,
   },
-  avatarEmoji: { fontSize: 32 },
-  userInfo: { flex: 1 },
-  userName: { fontSize: 17, fontWeight: '700', color: C.text, marginBottom: 3 },
-  userId: { fontSize: 12, color: C.sub },
-  headerRight: { flexDirection: 'row', alignItems: 'center' },
-  iconBtn: { marginLeft: 10 },
-  qrBtn: {
-    flexDirection: 'row', alignItems: 'center',
-    backgroundColor: C.primary, borderRadius: 16,
-    paddingHorizontal: 10, paddingVertical: 6, marginLeft: 10,
-  },
-  qrText: { color: C.white, fontSize: 12, marginLeft: 3 },
-
-  // 会员卡
-  memberCard: {
-    backgroundColor: C.memberBg, margin: 12, borderRadius: 14,
-    padding: 16, flexDirection: 'row', alignItems: 'center',
+  avatarText: { color: C.white, fontSize: 22, fontWeight: '800' },
+  userInfo: { flex: 1, minWidth: 0 },
+  nameRow: { flexDirection: 'row', alignItems: 'center' },
+  name: { color: C.text, fontSize: 18, fontWeight: '800' },
+  level: {
+    marginLeft: 8,
+    paddingHorizontal: 7,
+    paddingVertical: 2,
+    borderRadius: 4,
+    backgroundColor: C.primarySoft,
+    color: C.primary,
+    fontSize: 11,
+    fontWeight: '800',
     overflow: 'hidden',
   },
-  memberLeft: { marginRight: 12 },
-  memberIcon: { fontSize: 24, marginBottom: 4 },
-  memberTitle: { color: C.gold, fontSize: 14, fontWeight: '700' },
-  memberSub: { color: 'rgba(255,255,255,0.6)', fontSize: 11 },
-  memberRight: { flex: 1 },
-  memberBenefits: { flexDirection: 'row', alignItems: 'center' },
-  benefit: { alignItems: 'center', flex: 1 },
-  benefitTitle: { color: C.white, fontSize: 13, fontWeight: '600' },
-  benefitSub: { color: 'rgba(255,255,255,0.6)', fontSize: 11, marginTop: 2 },
-  benefitDivider: { width: 1, height: 30, backgroundColor: 'rgba(255,255,255,0.2)' },
-  memberOpenBtn: {
-    backgroundColor: C.gold, borderRadius: 16,
-    paddingHorizontal: 12, paddingVertical: 6, marginLeft: 10,
+  desc: { marginTop: 5, color: C.sub, fontSize: 13 },
+  sessionText: { marginTop: 4, color: C.primary, fontSize: 12, fontWeight: '700' },
+  headerAction: {
+    height: 34,
+    paddingHorizontal: 13,
+    borderRadius: 17,
+    backgroundColor: '#EEF2EF',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginLeft: 10,
   },
-  memberOpenText: { color: '#1A1A2E', fontSize: 12, fontWeight: '700' },
-
-  // 资产
-  assetsCard: {
-    flexDirection: 'row', backgroundColor: C.white,
-    marginHorizontal: 12, marginBottom: 8, borderRadius: 14, paddingVertical: 16,
+  headerActionText: { color: C.sub, fontSize: 13, fontWeight: '800' },
+  headerActionPrimary: {
+    height: 34,
+    paddingHorizontal: 16,
+    borderRadius: 17,
+    backgroundColor: C.primary,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginLeft: 10,
   },
-  assetItem: { flex: 1, alignItems: 'center' },
-  assetValue: { fontSize: 16, fontWeight: '700', color: C.text, marginBottom: 4 },
-  assetLabel: { fontSize: 12, color: C.sub },
-
-  // 通用卡片
+  headerActionPrimaryText: { color: C.white, fontSize: 13, fontWeight: '900' },
   card: {
-    backgroundColor: C.white, marginHorizontal: 12,
-    marginBottom: 8, borderRadius: 14, padding: 14,
+    marginHorizontal: 16,
+    marginTop: 14,
+    padding: 14,
+    borderRadius: 8,
+    backgroundColor: C.white,
+    borderWidth: 1,
+    borderColor: C.border,
   },
-  cardHeader: {
-    flexDirection: 'row', alignItems: 'center',
-    justifyContent: 'space-between', marginBottom: 14,
+  cardTitle: { color: C.text, fontSize: 16, fontWeight: '800', marginBottom: 12 },
+  cardTitleRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
   },
-  cardTitle: { fontSize: 15, fontWeight: '700', color: C.text },
-  cardMore: { fontSize: 13, color: C.sub },
-
-  // 订单状态
-  orderRow: { flexDirection: 'row', justifyContent: 'space-around' },
-  orderItem: { alignItems: 'center', flex: 1 },
-  orderLabel: { fontSize: 12, color: C.text, marginTop: 6 },
-
-  // 通知
-  noticeBar: {
-    flexDirection: 'row', alignItems: 'center',
-    backgroundColor: '#E6F7FF', marginHorizontal: 12,
-    marginBottom: 8, borderRadius: 10, padding: 12,
+  cardMeta: { color: C.sub, fontSize: 12, marginBottom: 12 },
+  securityRow: {
+    minHeight: 42,
+    borderTopWidth: 1,
+    borderTopColor: C.border,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
   },
-  noticeText: { fontSize: 13, color: C.primary, flex: 1 },
-  noticeBtn: {
-    backgroundColor: C.primary, borderRadius: 12,
-    paddingHorizontal: 10, paddingVertical: 4,
+  securityLabel: { color: C.sub, fontSize: 13 },
+  securityValue: { color: C.text, fontSize: 13, fontWeight: '700', maxWidth: '58%', textAlign: 'right' },
+  cookieValue: { color: C.primary, fontSize: 13, fontWeight: '800' },
+  loginCopy: { color: C.sub, fontSize: 13, lineHeight: 20 },
+  loginActions: { marginTop: 14, flexDirection: 'row' },
+  loginButton: {
+    flex: 1,
+    height: 42,
+    borderRadius: 21,
+    backgroundColor: C.primary,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: 10,
   },
-  noticeBtnText: { color: C.white, fontSize: 12 },
-
-  // 活动
-  activityGrid: { flexDirection: 'row', justifyContent: 'space-between' },
-  activityItem: {
-    flex: 1, marginHorizontal: 4, borderRadius: 10,
-    paddingVertical: 12, alignItems: 'center',
+  loginButtonText: { color: C.white, fontSize: 15, fontWeight: '900' },
+  registerButton: {
+    width: 92,
+    height: 42,
+    borderRadius: 21,
+    backgroundColor: C.primarySoft,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
-  activityEmoji: { fontSize: 22, marginBottom: 6 },
-  activityLabel: { fontSize: 12, color: C.text, fontWeight: '600' },
-
-  // 工具
-  toolGrid: { flexDirection: 'row', flexWrap: 'wrap' },
-  toolItem: { width: '25%', alignItems: 'center', paddingVertical: 12 },
-  toolEmoji: { fontSize: 26, marginBottom: 6 },
-  toolLabel: { fontSize: 12, color: C.text },
+  registerButtonText: { color: C.primary, fontSize: 15, fontWeight: '900' },
+  statsCard: {
+    marginHorizontal: 16,
+    marginTop: 14,
+    paddingVertical: 13,
+    borderRadius: 8,
+    backgroundColor: C.white,
+    borderWidth: 1,
+    borderColor: C.border,
+    flexDirection: 'row',
+  },
+  statItem: { flex: 1, alignItems: 'center' },
+  statValue: { color: C.text, fontSize: 17, fontWeight: '900' },
+  statLabel: { marginTop: 5, color: C.sub, fontSize: 11 },
+  orderGrid: { flexDirection: 'row', justifyContent: 'space-between' },
+  orderItem: { width: '25%', alignItems: 'center' },
+  orderBadge: {
+    position: 'absolute',
+    top: -7,
+    right: -10,
+    minWidth: 16,
+    height: 16,
+    paddingHorizontal: 4,
+    borderRadius: 8,
+    backgroundColor: C.red,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  orderBadgeText: { color: C.white, fontSize: 10, fontWeight: '800' },
+  orderText: { marginTop: 7, color: C.text, fontSize: 12, fontWeight: '600' },
+  toolRow: {
+    minHeight: 46,
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderTopWidth: 1,
+    borderTopColor: C.border,
+  },
+  toolText: { marginLeft: 10, color: C.text, fontSize: 14, fontWeight: '600' },
+  note: {
+    margin: 16,
+    padding: 14,
+    borderRadius: 8,
+    backgroundColor: C.primarySoft,
+  },
+  noteTitle: { color: C.primary, fontSize: 15, fontWeight: '800' },
+  noteText: { marginTop: 8, color: C.text, fontSize: 13, lineHeight: 20 },
+  modalOverlay: {
+    flex: 1,
+    backgroundColor: 'rgba(31, 42, 38, 0.42)',
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: 18,
+  },
+  authSheet: {
+    width: '100%',
+    maxWidth: 390,
+    borderRadius: 8,
+    backgroundColor: C.white,
+    padding: 18,
+  },
+  authHead: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: 14,
+  },
+  authTitle: { color: C.text, fontSize: 20, fontWeight: '900' },
+  closeButton: {
+    width: 34,
+    height: 34,
+    borderRadius: 17,
+    backgroundColor: '#F1F3F2',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  modeTabs: {
+    height: 42,
+    padding: 4,
+    borderRadius: 8,
+    backgroundColor: C.bg,
+    flexDirection: 'row',
+    marginBottom: 12,
+  },
+  modeTab: {
+    flex: 1,
+    borderRadius: 6,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  modeTabActive: { backgroundColor: C.white },
+  modeText: { color: C.sub, fontSize: 14, fontWeight: '800' },
+  modeTextActive: { color: C.primary },
+  input: {
+    height: 44,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: C.border,
+    paddingHorizontal: 12,
+    marginTop: 10,
+    color: C.text,
+    fontSize: 14,
+    backgroundColor: '#FAFBFA',
+  },
+  demoWrap: { marginTop: 12 },
+  demoTitle: { color: C.sub, fontSize: 12, fontWeight: '700' },
+  demoButtons: { marginTop: 8, flexDirection: 'row' },
+  demoButton: {
+    height: 32,
+    paddingHorizontal: 12,
+    borderRadius: 16,
+    backgroundColor: C.primarySoft,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: 8,
+  },
+  demoButtonText: { color: C.primary, fontSize: 12, fontWeight: '800' },
+  agreementRow: {
+    marginTop: 14,
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  agreementText: { marginLeft: 7, color: C.sub, fontSize: 12 },
+  errorText: { marginTop: 10, color: C.red, fontSize: 12, fontWeight: '700' },
+  submitButton: {
+    height: 44,
+    borderRadius: 22,
+    backgroundColor: C.primary,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: 16,
+  },
+  submitText: { color: C.white, fontSize: 16, fontWeight: '900' },
 });

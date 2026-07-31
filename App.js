@@ -8,9 +8,11 @@ import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import { AuthProvider } from './src/context/AuthContext';
 import { CartProvider, useCart } from './src/context/CartContext';
 import HomeScreen from './src/screens/HomeScreen';
 import CategoryScreen from './src/screens/CategoryScreen';
+import AiSearchScreen from './src/screens/AiSearchScreen';
 import RecipeScreen from './src/screens/RecipeScreen';
 import RecipeDetailScreen from './src/screens/RecipeDetailScreen';
 import CartScreen from './src/screens/CartScreen';
@@ -19,7 +21,7 @@ import ProfileScreen from './src/screens/ProfileScreen';
 const Tab = createBottomTabNavigator();
 const RootStack = createNativeStackNavigator();
 
-function CartTabIcon({ color, size }) {
+function CartIcon({ color, size }) {
   const { getTotalCount } = useCart();
   const count = getTotalCount();
 
@@ -28,7 +30,7 @@ function CartTabIcon({ color, size }) {
       <Ionicons name="cart-outline" size={size} color={color} />
       {count > 0 && (
         <View style={styles.badge}>
-          <Text style={styles.badgeText}>{count > 99 ? '99+' : count}</Text>
+          <Text style={styles.badgeText}>{count}</Text>
         </View>
       )}
     </View>
@@ -40,20 +42,11 @@ function MainTabs() {
     <Tab.Navigator
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: '#0D9EFF',
-        tabBarInactiveTintColor: '#8C8C8C',
-        tabBarStyle: {
-          height: 60,
-          paddingBottom: 8,
-          paddingTop: 6,
-          borderTopColor: '#EBEBEB',
-          backgroundColor: '#FFFFFF',
-          elevation: 8,
-          shadowColor: '#000',
-          shadowOpacity: 0.08,
-          shadowRadius: 6,
-        },
-        tabBarLabelStyle: { fontSize: 11 },
+        tabBarActiveTintColor: '#0B9F78',
+        tabBarInactiveTintColor: '#8D9692',
+        tabBarStyle: styles.tabBar,
+        tabBarItemStyle: styles.tabItem,
+        tabBarLabelStyle: styles.tabLabel,
       }}
     >
       <Tab.Screen
@@ -75,11 +68,11 @@ function MainTabs() {
         }}
       />
       <Tab.Screen
-        name="食谱"
+        name="菜谱"
         component={RecipeScreen}
         options={{
           tabBarIcon: ({ color, size }) => (
-            <Ionicons name="book-outline" size={size} color={color} />
+            <Ionicons name="restaurant-outline" size={size} color={color} />
           ),
         }}
       />
@@ -87,7 +80,7 @@ function MainTabs() {
         name="购物车"
         component={CartScreen}
         options={{
-          tabBarIcon: (props) => <CartTabIcon {...props} />,
+          tabBarIcon: (props) => <CartIcon {...props} />,
         }}
       />
       <Tab.Screen
@@ -108,6 +101,7 @@ function RootNavigator() {
     <RootStack.Navigator screenOptions={{ headerShown: false }}>
       <RootStack.Screen name="Main" component={MainTabs} />
       <RootStack.Screen name="RecipeDetail" component={RecipeDetailScreen} />
+      <RootStack.Screen name="AiSearch" component={AiSearchScreen} />
     </RootStack.Navigator>
   );
 }
@@ -115,31 +109,65 @@ function RootNavigator() {
 export default function App() {
   return (
     <SafeAreaProvider>
-      <CartProvider>
-        <NavigationContainer>
-          <StatusBar style="dark" />
-          <RootNavigator />
-        </NavigationContainer>
-      </CartProvider>
+      <View style={styles.previewFrame}>
+        <View style={styles.appShell}>
+          <AuthProvider>
+            <CartProvider>
+              <NavigationContainer>
+                <StatusBar style="dark" />
+                <RootNavigator />
+              </NavigationContainer>
+            </CartProvider>
+          </AuthProvider>
+        </View>
+      </View>
     </SafeAreaProvider>
   );
 }
 
 const styles = StyleSheet.create({
+  previewFrame: {
+    flex: 1,
+    width: '100%',
+    alignItems: 'center',
+    backgroundColor: '#DDE2DF',
+  },
+  appShell: {
+    flex: 1,
+    width: '100%',
+    maxWidth: 430,
+    backgroundColor: '#F6F7F5',
+    overflow: 'hidden',
+  },
+  tabBar: {
+    height: 60,
+    paddingTop: 5,
+    paddingBottom: 7,
+    borderTopColor: '#E7ECEA',
+    backgroundColor: '#FFFFFF',
+  },
+  tabItem: {
+    flex: 1,
+    minWidth: 0,
+  },
+  tabLabel: {
+    fontSize: 10,
+    fontWeight: '700',
+  },
   badge: {
     position: 'absolute',
-    top: -4,
+    top: -5,
     right: -8,
     minWidth: 16,
     height: 16,
-    paddingHorizontal: 3,
+    paddingHorizontal: 4,
     borderRadius: 8,
-    backgroundColor: '#FF4D4F',
+    backgroundColor: '#F05A43',
     alignItems: 'center',
     justifyContent: 'center',
   },
   badgeText: {
-    color: '#FFF',
+    color: '#FFFFFF',
     fontSize: 10,
     fontWeight: '700',
   },

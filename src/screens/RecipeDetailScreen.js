@@ -1,239 +1,253 @@
 import React from 'react';
 import {
-  View, Text, ScrollView, TouchableOpacity,
-  StyleSheet, Alert,
+  View, Text, ScrollView, TouchableOpacity, StyleSheet, Alert,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
+import { products, recipes } from '../data/mockData';
 import { useCart } from '../context/CartContext';
-import { products } from '../data/mockData';
 
 const C = {
-  primary: '#0D9EFF',
-  red: '#FF4D4F',
-  bg: '#F5F7FA',
+  primary: '#0B9F78',
+  primarySoft: '#EAF7F2',
+  bg: '#F6F7F5',
   white: '#FFFFFF',
-  text: '#1A1A1A',
-  sub: '#8C8C8C',
-  border: '#EBEBEB',
-  green: '#52C41A',
+  text: '#1F2A26',
+  sub: '#73807A',
+  border: '#E2E8E4',
+  red: '#E94B35',
 };
 
-export default function RecipeDetailScreen({ route, navigation }) {
-  const { recipe } = route.params;
-  const { addToCart, getTotalCount } = useCart();
-
-  const linkedProducts = recipe.ingredients
-    .map(ing => products.find(p => p.id === ing.productId))
+export default function RecipeDetailScreen({ navigation, route }) {
+  const recipe = recipes.find((item) => item.id === route.params?.recipeId) || recipes[0];
+  const { addToCart } = useCart();
+  const ingredients = recipe.productIds
+    .map((id) => products.find((item) => item.id === id))
     .filter(Boolean);
+  const total = ingredients.reduce((sum, item) => sum + item.price, 0);
 
-  function addAllToCart() {
-    linkedProducts.forEach(p => addToCart(p));
-    Alert.alert(
-      '已加入购物车',
-      `${linkedProducts.length} 件食材已加入购物车，去结算吧！`,
-      [{ text: '知道了' }]
-    );
-  }
+  const addIngredients = () => {
+    ingredients.forEach((item) => addToCart(item));
+    Alert.alert('已加入购物车', `${recipe.name} 的食材已加入购物车`);
+  };
 
   return (
-    <SafeAreaView style={styles.safe} edges={['top', 'bottom']}>
-      {/* 返回按钮 */}
+    <SafeAreaView style={styles.safe} edges={['top']}>
       <View style={styles.header}>
-        <TouchableOpacity style={styles.backBtn} onPress={() => navigation.goBack()}>
+        <TouchableOpacity
+          style={styles.backButton}
+          onPress={() => navigation.goBack()}
+          activeOpacity={0.75}
+        >
           <Ionicons name="chevron-back" size={24} color={C.text} />
         </TouchableOpacity>
-        <Text style={styles.headerTitle}>{recipe.name}</Text>
-        <View style={{ width: 36 }} />
+        <Text style={styles.headerTitle}>菜谱详情</Text>
+        <View style={styles.headerSpace} />
       </View>
 
-      <ScrollView showsVerticalScrollIndicator={false}>
-        {/* 大图 */}
-        <View style={[styles.heroImg, { backgroundColor: recipe.bgColor }]}>
-          <Text style={styles.heroEmoji}>{recipe.emoji}</Text>
-          <View style={styles.heroMeta}>
-            <View style={styles.metaItem}>
-              <Ionicons name="time-outline" size={14} color={C.white} />
-              <Text style={styles.metaText}> {recipe.time}</Text>
+      <ScrollView style={styles.page} showsVerticalScrollIndicator={false}>
+        <View style={styles.hero}>
+          <View style={styles.heroIcon}>
+            <Text style={styles.heroEmoji}>{recipe.icon}</Text>
+          </View>
+          <View style={styles.heroInfo}>
+            <Text style={styles.title}>{recipe.name}</Text>
+            <Text style={styles.desc}>{recipe.desc}</Text>
+            <View style={styles.metaRow}>
+              <View style={styles.metaPill}>
+                <Ionicons name="time-outline" size={14} color={C.primary} />
+                <Text style={styles.metaText}>{recipe.time}</Text>
+              </View>
+              <View style={styles.metaPill}>
+                <Ionicons name="people-outline" size={14} color={C.primary} />
+                <Text style={styles.metaText}>{recipe.servings}</Text>
+              </View>
             </View>
-            <View style={styles.metaDot} />
-            <Text style={styles.metaText}>{recipe.servings}</Text>
-            <View style={styles.metaDot} />
-            <Text style={styles.metaText}>{recipe.difficulty}</Text>
           </View>
         </View>
 
-        {/* 简介 */}
-        <View style={styles.descCard}>
-          <Text style={styles.recipeName}>{recipe.name}</Text>
-          <Text style={styles.recipeDesc}>{recipe.desc}</Text>
-          <View style={styles.tagRow}>
-            {recipe.tags.map(t => (
-              <View key={t} style={styles.tagChip}>
-                <Text style={styles.tagText}>{t}</Text>
-              </View>
-            ))}
-          </View>
-        </View>
-
-        {/* 食材区域 — 核心差异化 */}
         <View style={styles.section}>
-          <View style={styles.sectionHeader}>
-            <Text style={styles.sectionTitle}>所需食材</Text>
-            <Text style={styles.sectionSub}>共 {recipe.ingredients.length} 种</Text>
+          <View style={styles.sectionHead}>
+            <Text style={styles.sectionTitle}>需要食材</Text>
+            <Text style={styles.total}>约 ¥{total.toFixed(1)}</Text>
           </View>
-
-          {recipe.ingredients.map((ing, i) => {
-            const product = products.find(p => p.id === ing.productId);
-            return (
-              <View key={i} style={styles.ingredientRow}>
-                <View style={[styles.ingredientImg, { backgroundColor: product?.bgColor || '#F5F5F5' }]}>
-                  <Text style={styles.ingredientEmoji}>{ing.emoji}</Text>
-                </View>
-                <View style={styles.ingredientInfo}>
-                  <Text style={styles.ingredientName}>{ing.name}</Text>
-                  <Text style={styles.ingredientAmount}>用量：{ing.amount}</Text>
-                </View>
-                {product && (
-                  <View style={styles.ingredientRight}>
-                    <Text style={styles.ingredientPrice}>¥{product.price}</Text>
-                    <Text style={styles.ingredientSpec}>{product.spec}</Text>
-                  </View>
-                )}
-                {product && (
-                  <View style={styles.checkIcon}>
-                    <Ionicons name="checkmark-circle" size={20} color={C.green} />
-                  </View>
-                )}
+          {ingredients.map((item) => (
+            <View key={item.id} style={styles.ingredientCard}>
+              <View style={[styles.productIcon, { backgroundColor: item.color }]}>
+                <Text style={styles.productEmoji}>{item.icon}</Text>
               </View>
-            );
-          })}
-
-          {/* 一键加购按钮 */}
-          <TouchableOpacity style={styles.addAllBtn} onPress={addAllToCart}>
-            <Ionicons name="cart" size={18} color={C.white} />
-            <Text style={styles.addAllText}>一键加购全部食材</Text>
-            <Text style={styles.addAllPrice}>
-              约¥{linkedProducts.reduce((sum, p) => sum + p.price, 0).toFixed(1)}
-            </Text>
-          </TouchableOpacity>
-        </View>
-
-        {/* 烹饪步骤 */}
-        <View style={styles.section}>
-          <View style={styles.sectionHeader}>
-            <Text style={styles.sectionTitle}>烹饪步骤</Text>
-          </View>
-          {recipe.steps.map((step, i) => (
-            <View key={i} style={styles.stepRow}>
-              <View style={styles.stepNum}>
-                <Text style={styles.stepNumText}>{i + 1}</Text>
+              <View style={styles.productInfo}>
+                <Text style={styles.productName} numberOfLines={1}>{item.name}</Text>
+                <Text style={styles.productMeta} numberOfLines={1}>
+                  {item.origin} · {item.pickedAt}
+                </Text>
+                <Text style={styles.reportText} numberOfLines={1}>{item.report}</Text>
               </View>
-              <View style={styles.stepContent}>
-                <Text style={styles.stepText}>{step}</Text>
-                {i < recipe.steps.length - 1 && <View style={styles.stepLine} />}
+              <View style={styles.priceBlock}>
+                <Text style={styles.price}>¥{item.price}</Text>
+                <Text style={styles.unit}>/{item.unit}</Text>
               </View>
             </View>
           ))}
         </View>
 
-        <View style={{ height: 30 }} />
+        <View style={styles.section}>
+          <Text style={styles.sectionTitle}>简单做法</Text>
+          {recipe.steps.map((step, index) => (
+            <View key={step} style={styles.stepRow}>
+              <View style={styles.stepNo}>
+                <Text style={styles.stepNoText}>{index + 1}</Text>
+              </View>
+              <Text style={styles.stepText}>{step}</Text>
+            </View>
+          ))}
+        </View>
+
+        <View style={{ height: 96 }} />
       </ScrollView>
+
+      <View style={styles.footer}>
+        <View>
+          <Text style={styles.footerLabel}>食材合计</Text>
+          <Text style={styles.footerPrice}>¥{total.toFixed(1)}</Text>
+        </View>
+        <TouchableOpacity style={styles.buyButton} onPress={addIngredients} activeOpacity={0.85}>
+          <Ionicons name="cart-outline" size={18} color={C.white} />
+          <Text style={styles.buyText}>一键加购</Text>
+        </TouchableOpacity>
+      </View>
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: C.bg },
-
   header: {
-    flexDirection: 'row', alignItems: 'center',
-    paddingHorizontal: 12, paddingVertical: 10,
-    backgroundColor: C.white, borderBottomWidth: 1, borderBottomColor: C.border,
+    height: 52,
+    paddingHorizontal: 12,
+    backgroundColor: C.white,
+    borderBottomWidth: 1,
+    borderBottomColor: C.border,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
   },
-  backBtn: {
-    width: 36, height: 36, borderRadius: 18,
-    backgroundColor: C.bg, alignItems: 'center', justifyContent: 'center',
+  backButton: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
-  headerTitle: { flex: 1, textAlign: 'center', fontSize: 16, fontWeight: '700', color: C.text },
-
-  heroImg: {
-    height: 220, alignItems: 'center', justifyContent: 'center',
+  headerTitle: { color: C.text, fontSize: 16, fontWeight: '800' },
+  headerSpace: { width: 36 },
+  page: { flex: 1 },
+  hero: {
+    margin: 14,
+    padding: 14,
+    borderRadius: 8,
+    backgroundColor: C.primarySoft,
+    flexDirection: 'row',
   },
-  heroEmoji: { fontSize: 90 },
-  heroMeta: {
-    position: 'absolute', bottom: 0, left: 0, right: 0,
-    flexDirection: 'row', alignItems: 'center', justifyContent: 'center',
-    backgroundColor: 'rgba(0,0,0,0.35)', paddingVertical: 10,
+  heroIcon: {
+    width: 76,
+    height: 76,
+    borderRadius: 8,
+    backgroundColor: C.white,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: 12,
   },
-  metaItem: { flexDirection: 'row', alignItems: 'center' },
-  metaText: { color: C.white, fontSize: 13 },
-  metaDot: { width: 4, height: 4, borderRadius: 2, backgroundColor: C.white, marginHorizontal: 10 },
-
-  descCard: {
-    margin: 12, padding: 16,
-    backgroundColor: C.white, borderRadius: 14,
-    elevation: 1, shadowColor: '#000', shadowOpacity: 0.05, shadowRadius: 4,
+  heroEmoji: { fontSize: 40 },
+  heroInfo: { flex: 1, minWidth: 0 },
+  title: { color: C.text, fontSize: 22, fontWeight: '900' },
+  desc: { marginTop: 6, color: C.sub, fontSize: 13, lineHeight: 19 },
+  metaRow: { marginTop: 10, flexDirection: 'row' },
+  metaPill: {
+    height: 28,
+    paddingHorizontal: 9,
+    borderRadius: 14,
+    backgroundColor: C.white,
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginRight: 8,
   },
-  recipeName: { fontSize: 20, fontWeight: '700', color: C.text, marginBottom: 6 },
-  recipeDesc: { fontSize: 14, color: C.sub, lineHeight: 22, marginBottom: 10 },
-  tagRow: { flexDirection: 'row', gap: 8 },
-  tagChip: { backgroundColor: '#F0F8FF', borderRadius: 8, paddingHorizontal: 10, paddingVertical: 4 },
-  tagText: { fontSize: 12, color: C.primary },
-
+  metaText: { marginLeft: 4, color: C.primary, fontSize: 12, fontWeight: '800' },
   section: {
-    margin: 12, marginTop: 0, padding: 16,
-    backgroundColor: C.white, borderRadius: 14,
-    elevation: 1, shadowColor: '#000', shadowOpacity: 0.05, shadowRadius: 4,
+    marginHorizontal: 14,
     marginBottom: 12,
+    padding: 14,
+    borderRadius: 8,
+    backgroundColor: C.white,
+    borderWidth: 1,
+    borderColor: C.border,
   },
-  sectionHeader: {
-    flexDirection: 'row', alignItems: 'center',
-    justifyContent: 'space-between', marginBottom: 14,
+  sectionHead: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: 10,
   },
-  sectionTitle: { fontSize: 16, fontWeight: '700', color: C.text },
-  sectionSub: { fontSize: 13, color: C.sub },
-
-  // 食材行
-  ingredientRow: {
-    flexDirection: 'row', alignItems: 'center',
-    paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: C.border,
+  sectionTitle: { color: C.text, fontSize: 18, fontWeight: '900' },
+  total: { color: C.red, fontSize: 16, fontWeight: '900' },
+  ingredientCard: {
+    minHeight: 76,
+    borderTopWidth: 1,
+    borderTopColor: C.border,
+    flexDirection: 'row',
+    alignItems: 'center',
   },
-  ingredientImg: {
-    width: 52, height: 52, borderRadius: 10,
-    alignItems: 'center', justifyContent: 'center', marginRight: 12,
+  productIcon: {
+    width: 54,
+    height: 54,
+    borderRadius: 8,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: 10,
   },
-  ingredientEmoji: { fontSize: 26 },
-  ingredientInfo: { flex: 1 },
-  ingredientName: { fontSize: 14, fontWeight: '600', color: C.text, marginBottom: 3 },
-  ingredientAmount: { fontSize: 12, color: C.sub },
-  ingredientRight: { alignItems: 'flex-end', marginRight: 8 },
-  ingredientPrice: { fontSize: 14, fontWeight: '700', color: C.red },
-  ingredientSpec: { fontSize: 11, color: C.sub },
-  checkIcon: { marginLeft: 4 },
-
-  // 一键加购
-  addAllBtn: {
-    flexDirection: 'row', alignItems: 'center', justifyContent: 'center',
-    backgroundColor: C.primary, borderRadius: 30,
-    paddingVertical: 14, marginTop: 16, gap: 8,
+  productEmoji: { fontSize: 28 },
+  productInfo: { flex: 1, minWidth: 0 },
+  productName: { color: C.text, fontSize: 14, fontWeight: '800' },
+  productMeta: { marginTop: 4, color: C.sub, fontSize: 12 },
+  reportText: { marginTop: 4, color: C.primary, fontSize: 12, fontWeight: '700' },
+  priceBlock: { alignItems: 'flex-end', marginLeft: 8 },
+  price: { color: C.red, fontSize: 15, fontWeight: '900' },
+  unit: { color: C.sub, fontSize: 11 },
+  stepRow: {
+    marginTop: 12,
+    flexDirection: 'row',
+    alignItems: 'flex-start',
   },
-  addAllText: { color: C.white, fontSize: 16, fontWeight: '700' },
-  addAllPrice: {
-    color: 'rgba(255,255,255,0.85)', fontSize: 13,
-    backgroundColor: 'rgba(0,0,0,0.15)', borderRadius: 10,
-    paddingHorizontal: 8, paddingVertical: 2,
+  stepNo: {
+    width: 24,
+    height: 24,
+    borderRadius: 12,
+    backgroundColor: C.primary,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: 10,
   },
-
-  // 步骤
-  stepRow: { flexDirection: 'row', marginBottom: 4 },
-  stepNum: {
-    width: 28, height: 28, borderRadius: 14,
-    backgroundColor: C.primary, alignItems: 'center', justifyContent: 'center',
-    marginRight: 12, marginTop: 2, flexShrink: 0,
+  stepNoText: { color: C.white, fontSize: 12, fontWeight: '900' },
+  stepText: { flex: 1, color: C.text, fontSize: 14, lineHeight: 21 },
+  footer: {
+    height: 72,
+    paddingHorizontal: 16,
+    borderTopWidth: 1,
+    borderTopColor: C.border,
+    backgroundColor: C.white,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
   },
-  stepNumText: { color: C.white, fontSize: 13, fontWeight: '700' },
-  stepContent: { flex: 1 },
-  stepText: { fontSize: 14, color: C.text, lineHeight: 22, paddingBottom: 8 },
-  stepLine: { width: 1, height: 16, backgroundColor: C.border, marginLeft: 0, marginBottom: 4 },
+  footerLabel: { color: C.sub, fontSize: 12 },
+  footerPrice: { marginTop: 2, color: C.red, fontSize: 20, fontWeight: '900' },
+  buyButton: {
+    height: 44,
+    paddingHorizontal: 22,
+    borderRadius: 22,
+    backgroundColor: C.primary,
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  buyText: { marginLeft: 6, color: C.white, fontSize: 15, fontWeight: '900' },
 });

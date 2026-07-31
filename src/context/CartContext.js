@@ -1,33 +1,75 @@
-import React, { createContext, useContext, useState, useCallback } from 'react';
+import React, {
+  createContext, useCallback, useContext, useEffect, useState,
+} from 'react';
+import { useAuth } from './AuthContext';
 
 const CartContext = createContext(null);
+const CARTS_KEY = 'mlx_cart_by_account';
+
+function canUseStorage() {
+  return typeof window !== 'undefined' && Boolean(window.localStorage);
+}
+
+function readCarts() {
+  if (!canUseStorage()) return {};
+  try {
+    const raw = window.localStorage.getItem(CARTS_KEY);
+    return raw ? JSON.parse(raw) : {};
+  } catch {
+    return {};
+  }
+}
+
+function writeCarts(value) {
+  if (!canUseStorage()) return;
+  try {
+    window.localStorage.setItem(CARTS_KEY, JSON.stringify(value));
+  } catch {
+    // Ignore storage quota or private-mode failures in the prototype.
+  }
+}
 
 export function CartProvider({ children }) {
-  const [items, setItems] = useState({});
+  const { accountKey } = useAuth();
+  const [itemsByAccount, setItemsByAccount] = useState(() => readCarts());
+  const items = itemsByAccount[accountKey] || {};
+
+  useEffect(() => {
+    writeCarts(itemsByAccount);
+  }, [itemsByAccount]);
 
   const addToCart = useCallback((product) => {
-    setItems(prev => ({
-      ...prev,
-      [product.id]: {
-        ...product,
-        quantity: (prev[product.id]?.quantity || 0) + 1,
-      },
-    }));
-  }, []);
+    setItemsByAccount(prev => {
+      const current = prev[accountKey] || {};
+      return {
+        ...prev,
+        [accountKey]: {
+          ...current,
+          [product.id]: {
+            ...product,
+            quantity: (current[product.id]?.quantity || 0) + 1,
+          },
+        },
+      };
+    });
+  }, [accountKey]);
 
   const removeFromCart = useCallback((productId) => {
-    setItems(prev => {
-      const next = { ...prev };
+    setItemsByAccount(prev => {
+      const current = prev[accountKey] || {};
+      const next = { ...current };
       if ((next[productId]?.quantity || 0) > 1) {
         next[productId] = { ...next[productId], quantity: next[productId].quantity - 1 };
       } else {
         delete next[productId];
       }
-      return next;
+      return { ...prev, [accountKey]: next };
     });
-  }, []);
+  }, [accountKey]);
 
-  const clearCart = useCallback(() => setItems({}), []);
+  const clearCart = useCallback(() => {
+    setItemsByAccount(prev => ({ ...prev, [accountKey]: {} }));
+  }, [accountKey]);
 
   const getQuantity = useCallback(
     (productId) => items[productId]?.quantity || 0,
@@ -48,6 +90,7 @@ export function CartProvider({ children }) {
     <CartContext.Provider
       value={{
         cartItems: Object.values(items),
+        accountKey,
         addToCart,
         removeFromCart,
         clearCart,
